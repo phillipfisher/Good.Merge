@@ -1,0 +1,30 @@
+{
+  "formatVersion": 1,
+  "zones": [
+    {
+      "zoneId": "7bade3e3-2a63-4db6-83fd-e8ee67969bd2",
+      "prerequisites": [],
+      "name": "The Garden",
+      "contentVersion": "1.0.0",
+      "minimumEngineVersion": "1.0.0",
+      "url": "https://raw.githubusercontent.com/phillipfisher/Good.Merge.Content/main/packages/garden-1.0.0.goodmerge",
+      "sizeBytes": 5442560,
+      "sha256": "796b6ef66ff5f3a629519413702a59b9ddda8d23b14556ef73bd499d0a897617"
+    }
+  ],
+  "themes": [
+    {
+      "packId": "e8324f2e-4fdb-4aa4-98ee-a4666f930abc",
+      "themeId": "christmas",
+      "name": "Christmas Garden",
+      "contentVersion": "1.0.0",
+      "minimumEngineVersion": "1.0.0",
+      "scope": "zone",
+      "targetZoneId": "7bade3e3-2a63-4db6-83fd-e8ee67969bd2",
+      "minimumZoneVersion": "1.0.0",
+      "url": "https://raw.githubusercontent.com/phillipfisher/Good.Merge.Content/main/packages/garden-christmas-1.0.0.goodmergetheme",
+      "sizeBytes": 4135136,
+      "sha256": "5d748d73b689a71eff548ceaf8ef76185a561894cffbcabf366759adda570a8b"
+    }
+  ]
+}

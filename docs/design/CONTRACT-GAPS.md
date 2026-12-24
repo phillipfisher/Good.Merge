@@ -1,5 +1,13 @@
 # Approved interaction direction vs current v1 contracts
 
+> **Status:** resolved by [format version 2](../../schemas/v2/README.md) and the engine. The analysis below is kept as the rationale.
+>
+> 1. **Partial delivery:** `constructionContributions`, keyed by style and requirement selector. Items come from the board first and then from storage, lower tiers first; exact IDs are matched before tags, and one item never counts twice.
+> 2. **Mirroring:** `allowMirror` and `mirrorX`. The published Garden 1.0.0 is version 1, so Flip is hidden there until a content update opts in.
+> 3. **Catalog previews:** `preview` in catalog version 2. For the current version 1 catalog the app bundles small pictures made from the published packages.
+> 4. **Portable progress:** single-zone files only; reset acts on the active player.
+> 5. **Sample values:** none of them are in the app.
+
 No package schema or engine code is changed by this visual-design commit. Existing specs remain authoritative until amended together with schemas, examples, validators and migration tests. Address the following deliberately before production implementation; never invent unsupported fields in v1 archives.
 
 ## 1. Partial delivery per permanent construction/renovation style

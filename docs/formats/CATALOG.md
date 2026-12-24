@@ -1,3 +1,9 @@
 # Content catalog v1
 
 A standalone JSON document mapping zones and optional themes to published archives. Each entry has stable identifier, title, contentVersion, URL (HTTPS), exact archive byte size, SHA-256 and minimum engine version. Zone prerequisites are other zone UUIDs; root zones have empty lists; reject missing references/cycles. A theme has scope and optional targetZoneId as required by scope, minimum compatible zone version where applicable. Zone archives are not dependent on catalog to play after download; catalog controls discovery/unlocking only. An imported local zone may be played without online catalog; catalog prerequisites apply to official listed progression. No required account, no forced downloads. Keep old entries for previously published themes available year-round; version upgrades should maintain compatibility. Verify archive metadata against catalog as well as digest. Cache catalog offline; no stale network error should suspend installed gameplay. Publisher key/signature protocol can be added in future format revision.
+
+## Format version 2
+
+Entries may have a `description` (at most 200 characters) and a `preview`: an HTTPS `url` for a PNG or JPEG of at most 2 MiB, with `sizeBytes`, `sha256`, `width` and `height`. The app fetches a preview only when it shows the entry and the network settings allow it, verifies size and hash, and caches it. It must show the real content. Without a preview the app uses its bundled or installed picture and otherwise says that no preview is available; it never downloads a package just to show one.
+
+The app only downloads from the origin that serves the catalog itself, whatever the catalog says. Publishing previews for the current catalog needs the content owner's decision; the version 1 catalog keeps working without them.

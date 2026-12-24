@@ -1,0 +1,25 @@
+{
+  "projection": "isometric",
+  "width": 4,
+  "height": 4,
+  "tileWidth": 128,
+  "tileHeight": 64,
+  "backgroundAssetId": "world.background",
+  "slots": [
+    {
+      "id": "slot.one",
+      "x": 0,
+      "y": 0,
+      "width": 1,
+      "height": 1
+    }
+  ],
+  "freeDecorationAreas": [
+    {
+      "x": 2,
+      "y": 2,
+      "width": 2,
+      "height": 2
+    }
+  ]
+}

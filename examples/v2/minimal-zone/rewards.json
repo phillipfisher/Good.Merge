@@ -1,0 +1,20 @@
+[
+  {
+    "id": "reward.storage",
+    "actions": [
+      {
+        "type": "addStorageSlots",
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": "reward.points",
+    "actions": [
+      {
+        "type": "awardPoints",
+        "quantity": 1
+      }
+    ]
+  }
+]

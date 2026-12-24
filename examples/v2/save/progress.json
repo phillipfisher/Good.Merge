@@ -1,0 +1,110 @@
+{
+  "board": {
+    "width": 3,
+    "height": 3,
+    "blockedCells": [],
+    "placements": [
+      {
+        "x": 0,
+        "y": 0,
+        "instanceId": "00000000-0000-4000-8000-000000000001",
+        "generatorId": "generator.one"
+      }
+    ]
+  },
+  "storage": {
+    "capacity": 1,
+    "items": []
+  },
+  "pendingRewards": [],
+  "unlockedGenerators": [
+    "generator.one"
+  ],
+  "unlockedRecipes": [
+    "recipe.sprout",
+    "recipe.branch",
+    "recipe.box"
+  ],
+  "unlockedProjects": [
+    "project.one"
+  ],
+  "unlockedDecorations": [],
+  "completedProjects": [
+    "project.one"
+  ],
+  "completedChallenges": [
+    "challenge.one"
+  ],
+  "completedOrders": [],
+  "activeOrder": {
+    "instanceId": "00000000-0000-4000-8000-000000000005",
+    "orderId": "order.one"
+  },
+  "activeConstruction": {
+    "decorationId": "decor.three",
+    "projectId": "project.one"
+  },
+  "focusTargetItemId": null,
+  "randomProtectionCounters": [
+    {
+      "recipeId": "recipe.branch",
+      "targetItemId": "item.blue",
+      "misses": 2
+    }
+  ],
+  "discoveredItems": [
+    "item.seed",
+    "item.sprout",
+    "item.red",
+    "item.blue",
+    "item.box"
+  ],
+  "discoveredRecipes": [
+    "recipe.sprout",
+    "recipe.branch",
+    "recipe.box"
+  ],
+  "ownedPermanentStyles": [
+    "decor.one"
+  ],
+  "ownedDecorations": [
+    {
+      "instanceId": "00000000-0000-4000-8000-000000000004",
+      "decorationId": "decor.move"
+    }
+  ],
+  "world": {
+    "fixedSlots": {
+      "slot.one": "decor.one"
+    },
+    "placed": [
+      {
+        "instanceId": "00000000-0000-4000-8000-000000000004",
+        "x": 2,
+        "y": 3,
+        "mirrorX": true
+      }
+    ]
+  },
+  "savedLayouts": [],
+  "stats": {
+    "mergesCompleted": 3,
+    "projectsCompleted": 1,
+    "projectsCompleted:project.one": 1,
+    "decorationsConstructed": 2,
+    "decorationsConstructed:decor.one": 1,
+    "decorationsConstructed:decor.move": 1,
+    "decorationsPlaced": 1,
+    "decorationsPlaced:decor.move": 1
+  },
+  "rewardClaims": [
+    "project:project.one:reward.storage"
+  ],
+  "constructionContributions": [
+    {
+      "decorationId": "decor.three",
+      "itemId": "item.box",
+      "delivered": 1
+    }
+  ]
+}

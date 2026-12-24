@@ -1,0 +1,29 @@
+{
+  "type": "zone",
+  "formatVersion": 2,
+  "zoneId": "11111111-1111-4111-8111-111111111111",
+  "slug": "fixture",
+  "contentVersion": "1.1.0",
+  "minimumEngineVersion": "1.0.0",
+  "publisher": "Good Games",
+  "defaultLocale": "en-US",
+  "supportedLocales": [
+    "en-US"
+  ],
+  "files": {
+    "assets/fixture.png": "09b588408840ed1762589bf430bf1b0fdc993dd8159280273608e851d4da2c0f",
+    "assets.json": "64ce8e6ebf8ad88d44f6b12a3e21a6b6372e7f951a7bf102363ade25fdaee3a8",
+    "board.json": "a12aea98f807d8d9e4e328b7e862572085482bf196a58f2c53b717e34788e019",
+    "challenges.json": "f0cab0521b6350bbea076b9233f6918ad014b2cf0a8b1371d4fd514e6aea8ad0",
+    "decorations.json": "6106a545a74ad390b0ced200d3e93d0f527facbaeb89d9c460101a9c9316f9dd",
+    "generators.json": "3fbd84713298624ab0d9b395d3d79374e0a4ab731d5c6813882dbc393fe74887",
+    "items.json": "7edce2fa65030500d47214839a5c345a6762bb59878edeea076f1a3147029ffb",
+    "layout.json": "0b9b399cf12cfa48985845a6960d2cdde7d2d3de2c62a65b3707f2ae1398d06f",
+    "localization/en-US.json": "375282c35d88fca9b22203693a2165cff918b4be56185991c2814435cea25302",
+    "orders.json": "75c2138fce4b2c3c02fb4649d0dc00ccff4df966a65a540107fe04472fca6f6e",
+    "projects.json": "6f7800edd7894615926727cf205f1b6a6e7cb65249adaf4a3a6a58d51a6dfffd",
+    "recipes.json": "164f54535aea9eaed30e9d45913be676f4499c6f11aba6f2f13602e2920b69a0",
+    "rewards.json": "5e0fa32ade45d80f8fa3d6933bbd25de31cf5c7ed662836b0188bfa205486d89",
+    "zone.json": "78590f477e6e290f6201e23f2c3051aba35d51011832c3611b0aa88c45255925"
+  }
+}

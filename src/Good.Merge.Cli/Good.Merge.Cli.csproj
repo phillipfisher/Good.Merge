@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>$(GoodMergeLibTfm)</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>goodmerge</AssemblyName>
+    <Description>Validates, packs and simulates Good Merge content packages.</Description>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Good.Merge.Content\Good.Merge.Content.csproj" />
+  </ItemGroup>
+</Project>

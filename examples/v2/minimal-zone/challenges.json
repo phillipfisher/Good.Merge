@@ -1,0 +1,15 @@
+[
+  {
+    "id": "challenge.one",
+    "nameKey": "challenge.one",
+    "condition": {
+      "type": "itemsDiscovered",
+      "itemIds": [
+        "item.red",
+        "item.blue"
+      ],
+      "target": 2
+    },
+    "rewardIds": []
+  }
+]

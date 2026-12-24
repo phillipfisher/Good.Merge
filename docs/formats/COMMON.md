@@ -13,3 +13,9 @@ Manifest `files` maps every non-manifest payload path to lowercase SHA-256 of it
 ## Assets and locale
 
 PNG (RGBA or RGB) is the required raster format. Optional audio is Ogg Vorbis or WAV PCM; no music required. All zone assets local. JSON keys refer to logical asset IDs, not file paths except the asset registry. A base asset record includes `kind`, path, and for image its logical width/height and anchor normalized to [0,1]. Replacement images inherit base logical dimensions/anchor and visual footprint; pixels may vary but same aspect ratio. Audio overrides retain kind. Unsupported image/audio decode is import error for base assets; invalid theme installation leaves previous selection. All text keys resolve in default locale; other locales may be partial and fall back. Locale files use BCP47-style tags but v1 syntax is restricted by schema. Default English en-US initially; no localized text required in gameplay IDs.
+
+## Format version 2
+
+Version 2 is additive ([schemas/v2](../../schemas/v2/README.md)). A reader accepts every version up to its own and asks for an app update when a package is newer. A version 1 document that contains a version 2 field is invalid, because older readers would reject it too; to use the field, raise `formatVersion`. Publishing version 2 content therefore needs an app that supports it, but published version 1 packages stay valid forever.
+
+"Same aspect ratio" for images allows for both sizes having been rounded to whole units: `|w·lh − h·lw| ≤ max(w + lw, h + lh)`.

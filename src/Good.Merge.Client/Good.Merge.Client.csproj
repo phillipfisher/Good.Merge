@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>$(GoodMergeLibTfm)</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Good.Merge.Engine\Good.Merge.Engine.csproj" />
+    <ProjectReference Include="..\Good.Merge.Content\Good.Merge.Content.csproj" />
+  </ItemGroup>
+</Project>

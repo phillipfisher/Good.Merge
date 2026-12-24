@@ -1,0 +1,10 @@
+* text=auto eol=lf
+# Fixtures and published packages are hashed byte for byte.
+examples/** -text
+*.goodmerge binary
+*.goodmergetheme binary
+*.goodmergesave binary
+*.png binary
+*.jpg binary
+*.wav binary
+*.nupkg binary

@@ -18,3 +18,13 @@ Read [COMMON](COMMON.md). Required entries (all JSON files at root): manifest, z
 - `assets.json`: map logical asset IDs to base asset contracts. All IDs referenced by definitions must resolve locally, and all names/descriptions in default localization. No dangling assets; unreferenced additional assets permitted if declared/hash-listed. Files listed in manifest exactly cover package payload.
 
 Semantic validation MUST check references, uniqueness, dependency graph, ambiguous matches via enumerating unordered item pairs, placement bounds, weights, asset type and decode, reward target validity, localization, and stage-by-stage reachability (not merely whether a recipe exists). Simulate full board recovery and progression where feasible; structural schema alone is not proof a zone is playable. Optional tasks must remain obtainable after all mandatory stages. New zones should be playtested and reviewed independently.
+
+## Format version 2
+
+`decorations.json` accepts `allowMirror: true` on `freePlacement` decorations (default false). It declares that the art still makes sense when mirrored horizontally: no text, clock faces or one-sided light. Mirroring happens around the authored anchor. It never changes the footprint, and it is not a rotation. Themes cannot change it, so an override for such an asset has to be mirrorable as well.
+
+## Rules the engine relies on
+
+- Two entries of one requirement list may not use the same selector, because deliveries are recorded per selector.
+- The requirements of a published decoration ID never change. A different cost needs a new ID. An update that changes them is refused, because players may already have delivered part of the old list.
+- An update may add content. It may not remove or retype anything a save can refer to; `ContentCompatibility` lists the exact checks.

@@ -1,0 +1,16 @@
+{
+  "repository": "https://github.com/phillipfisher/Good.Merge.Content",
+  "commit": "802d9b648b7eeb5f2528641a437fbb3496839872",
+  "packages": [
+    {
+      "file": "garden-1.0.0.goodmerge",
+      "sha256": "796b6ef66ff5f3a629519413702a59b9ddda8d23b14556ef73bd499d0a897617",
+      "pinnedAs": "src/Good.Merge.App/Resources/Raw/starter.goodmerge"
+    },
+    {
+      "file": "garden-christmas-1.0.0.goodmergetheme",
+      "sha256": "5d748d73b689a71eff548ceaf8ef76185a561894cffbcabf366759adda570a8b",
+      "pinnedAs": "tests/content/garden-christmas-1.0.0.goodmergetheme"
+    }
+  ]
+}

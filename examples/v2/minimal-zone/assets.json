@@ -1,0 +1,102 @@
+{
+  "world.background": {
+    "kind": "image",
+    "path": "assets/fixture.png",
+    "logicalWidth": 1,
+    "logicalHeight": 1,
+    "anchor": {
+      "x": 0.5,
+      "y": 1
+    }
+  },
+  "item.seed": {
+    "kind": "image",
+    "path": "assets/fixture.png",
+    "logicalWidth": 1,
+    "logicalHeight": 1,
+    "anchor": {
+      "x": 0.5,
+      "y": 1
+    }
+  },
+  "item.sprout": {
+    "kind": "image",
+    "path": "assets/fixture.png",
+    "logicalWidth": 1,
+    "logicalHeight": 1,
+    "anchor": {
+      "x": 0.5,
+      "y": 1
+    }
+  },
+  "item.red": {
+    "kind": "image",
+    "path": "assets/fixture.png",
+    "logicalWidth": 1,
+    "logicalHeight": 1,
+    "anchor": {
+      "x": 0.5,
+      "y": 1
+    }
+  },
+  "item.blue": {
+    "kind": "image",
+    "path": "assets/fixture.png",
+    "logicalWidth": 1,
+    "logicalHeight": 1,
+    "anchor": {
+      "x": 0.5,
+      "y": 1
+    }
+  },
+  "item.box": {
+    "kind": "image",
+    "path": "assets/fixture.png",
+    "logicalWidth": 1,
+    "logicalHeight": 1,
+    "anchor": {
+      "x": 0.5,
+      "y": 1
+    }
+  },
+  "generator.one": {
+    "kind": "image",
+    "path": "assets/fixture.png",
+    "logicalWidth": 1,
+    "logicalHeight": 1,
+    "anchor": {
+      "x": 0.5,
+      "y": 1
+    }
+  },
+  "decor.one": {
+    "kind": "image",
+    "path": "assets/fixture.png",
+    "logicalWidth": 1,
+    "logicalHeight": 1,
+    "anchor": {
+      "x": 0.5,
+      "y": 1
+    }
+  },
+  "decor.two": {
+    "kind": "image",
+    "path": "assets/fixture.png",
+    "logicalWidth": 1,
+    "logicalHeight": 1,
+    "anchor": {
+      "x": 0.5,
+      "y": 1
+    }
+  },
+  "decor.move": {
+    "kind": "image",
+    "path": "assets/fixture.png",
+    "logicalWidth": 1,
+    "logicalHeight": 1,
+    "anchor": {
+      "x": 0.5,
+      "y": 1
+    }
+  }
+}

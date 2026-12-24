@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Good.Merge.Engine/Good.Merge.Engine.csproj" />
+    <Project Path="src/Good.Merge.Content/Good.Merge.Content.csproj" />
+    <Project Path="src/Good.Merge.Cli/Good.Merge.Cli.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Good.Merge.Engine.Tests/Good.Merge.Engine.Tests.csproj" />
+    <Project Path="tests/Good.Merge.Content.Tests/Good.Merge.Content.Tests.csproj" />
+  </Folder>
+</Solution>

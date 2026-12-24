@@ -1,0 +1,18 @@
+{
+  "world.background": "World Background",
+  "item.seed": "Item Seed",
+  "item.sprout": "Item Sprout",
+  "item.red": "Item Red",
+  "item.blue": "Item Blue",
+  "item.box": "Item Box",
+  "generator.one": "Generator One",
+  "decor.one": "Decor One",
+  "decor.two": "Decor Two",
+  "decor.move": "Decor Move",
+  "zone.name": "Zone Name",
+  "zone.description": "Zone Description",
+  "project.one": "Project One",
+  "order.one": "Order One",
+  "challenge.one": "Challenge One",
+  "decor.three": "Decor Three"
+}

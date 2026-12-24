@@ -62,3 +62,10 @@ dotnet_diagnostic.IDE0055.severity = none
 dotnet_diagnostic.CA1861.severity = none
 dotnet_diagnostic.CA2000.severity = none
 dotnet_diagnostic.CA1806.severity = none
+
+[*.cs]
+# A SemaphoreSlim whose wait handle is never used needs no disposal, and these objects live as long as the app or session.
+dotnet_diagnostic.CA1001.severity = none
+
+[tests/**.cs]
+dotnet_diagnostic.xUnit1051.severity = none

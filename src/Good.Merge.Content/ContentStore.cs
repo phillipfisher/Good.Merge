@@ -161,6 +161,15 @@ public sealed class ContentStore
         }
     }
 
+    /// <summary>Drops a damaged installation so that the same version can be installed again.</summary>
+    public void Forget(string zoneId)
+    {
+        lock (_gate)
+        {
+            WriteIndex(_index with { Zones = [.. _index.Zones.Where(z => z.Id != zoneId)] });
+        }
+    }
+
     public void RemoveTheme(string packId)
     {
         lock (_gate)

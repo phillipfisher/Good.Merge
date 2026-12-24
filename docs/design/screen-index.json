@@ -1,0 +1,882 @@
+{
+  "01-home": {
+    "title": "Living main menu",
+    "where": "Shell → eligible active player",
+    "behavior": "Render actual last zone and selected theme. Continue restores last view; profile badge delegates to Good.Frame.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Main",
+    "file": "mockups/01-home.jpg"
+  },
+  "02-home-first": {
+    "title": "First launch home",
+    "where": "No zone started",
+    "behavior": "Bundled Garden available, Start Playing opens real tutorial; no profile creation UI.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Main",
+    "file": "mockups/02-home-first.jpg"
+  },
+  "03-home-christmas": {
+    "title": "Living menu · Christmas",
+    "where": "After theme activation",
+    "behavior": "Render same placed objects in selected Christmas presentation.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Main",
+    "file": "mockups/03-home-christmas.jpg"
+  },
+  "04-profile-picker": {
+    "title": "Profile picker (host skin)",
+    "where": "Main menu badge / shell startup",
+    "behavior": "Good.Frame owns this UI and eligibility; sample names/initials only, use real avatar or photo.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Family shell",
+    "file": "mockups/04-profile-picker.jpg"
+  },
+  "05-profile-pin": {
+    "title": "Profile PIN (host skin)",
+    "where": "Good.Frame picker → protected profile",
+    "behavior": "Masked entry delegated to Good.Frame; shown PIN length is illustrative, not fixed. No local management.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Family shell",
+    "file": "mockups/05-profile-pin.jpg"
+  },
+  "06-family-restricted": {
+    "title": "Family restriction (host skin)",
+    "where": "Shell → time exhausted",
+    "behavior": "Save and close session, use Good.Frame restriction and extension flow. No bypass.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Family shell",
+    "file": "mockups/06-family-restricted.jpg"
+  },
+  "07-zones": {
+    "title": "Zone library",
+    "where": "Home → Explore Zones",
+    "behavior": "All catalog entries in progression order; filters do not change eligibility. Current catalog has Garden only.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Zones & themes",
+    "file": "mockups/07-zones.jpg"
+  },
+  "08-zone-download": {
+    "title": "Zone download state",
+    "where": "Explore Zones → not installed",
+    "behavior": "Download unlocked zone explicitly; preserve local save if previously played. Actual Garden size shown.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Zones & themes",
+    "file": "mockups/08-zone-download.jpg"
+  },
+  "09-zone-downloading": {
+    "title": "Zone download progress",
+    "where": "Explore Zones → downloading",
+    "behavior": "Cancellable, verified atomic install; percent from real byte count.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Zones & themes",
+    "file": "mockups/09-zone-downloading.jpg"
+  },
+  "10-zone-locked": {
+    "title": "Locked zone card",
+    "where": "Library → future locked entry",
+    "behavior": "Illustrative locked state only; no fictional zone offered in current catalog.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Zones & themes",
+    "file": "mockups/10-zone-locked.jpg"
+  },
+  "11-zone-completed": {
+    "title": "Completed zone",
+    "where": "Library → completed filter",
+    "behavior": "Revisit indefinitely, remaining styles and mastery remain available.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Zones & themes",
+    "file": "mockups/11-zone-completed.jpg"
+  },
+  "12-zone-download-error": {
+    "title": "Download failed",
+    "where": "Download → error",
+    "behavior": "Keep installed content and saves; retry or cancel, no forced network.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Zones & themes",
+    "file": "mockups/12-zone-download-error.jpg"
+  },
+  "13-zones-empty": {
+    "title": "Empty filter",
+    "where": "Zone library → completed, no matches",
+    "behavior": "Clear filter; not an error or paywall.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Zones & themes",
+    "file": "mockups/13-zones-empty.jpg"
+  },
+  "14-themes": {
+    "title": "Zone theme library",
+    "where": "Home or World → Themes",
+    "behavior": "Static package previews before download. Download never auto-applies; original included.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Zones & themes",
+    "file": "mockups/14-themes.jpg"
+  },
+  "15-global-themes": {
+    "title": "Global theme library",
+    "where": "Themes → Global themes",
+    "behavior": "Original only in current catalog; show actual eligible global packs when published.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Zones & themes",
+    "file": "mockups/15-global-themes.jpg"
+  },
+  "16-theme-live-preview": {
+    "title": "Live theme preview",
+    "where": "Installed theme → Preview",
+    "behavior": "Show player world with temporary theme; leave save untouched until Apply. Cancel restores previous presentation.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Zones & themes",
+    "file": "mockups/16-theme-live-preview.jpg"
+  },
+  "17-merge-board": {
+    "title": "Merge board",
+    "where": "Continue / Merge tab",
+    "behavior": "Full board visible. Selected item actions below. Projects, collection, storage are modals. No pan/zoom.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Gameplay",
+    "file": "mockups/17-merge-board.jpg"
+  },
+  "18-merge-generator": {
+    "title": "Selected generator",
+    "where": "Tap permanent generator",
+    "behavior": "Unlimited output, no currency, no cooldown. Generate into first free cell; never recycle/store generator.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Gameplay",
+    "file": "mockups/18-merge-generator.jpg"
+  },
+  "19-generator-outputs": {
+    "title": "Generator outputs",
+    "where": "Generator panel → Outputs",
+    "behavior": "Show exact weighted odds from content (80/20), no speculative tiers.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Gameplay",
+    "file": "mockups/19-generator-outputs.jpg"
+  },
+  "20-board-full": {
+    "title": "Full board recovery",
+    "where": "Generate with no free cell",
+    "behavior": "Inform no space; no RNG advancement/cost. Merge, store if available, or recycle.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Gameplay",
+    "file": "mockups/20-board-full.jpg"
+  },
+  "21-item-detail": {
+    "title": "Item details and recipe",
+    "where": "Item panel → Details",
+    "behavior": "Show discovered seedling and immediate outcomes; base probability and contextual guarantee if relevant.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Gameplay",
+    "file": "mockups/21-item-detail.jpg"
+  },
+  "22-recycle-confirm": {
+    "title": "Recycle confirmation",
+    "where": "Selected item → Recycle",
+    "behavior": "Confirm exact item, no refund implied; irreversible board item removal only.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Gameplay",
+    "file": "mockups/22-recycle-confirm.jpg"
+  },
+  "23-storage": {
+    "title": "Storage modal",
+    "where": "Merge → Storage",
+    "behavior": "Six spaces unlocked by greenhouse; retrieve into free board cell; full board blocks safely.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Gameplay",
+    "file": "mockups/23-storage.jpg"
+  },
+  "24-storage-locked": {
+    "title": "Storage locked",
+    "where": "Before first greenhouse completion",
+    "behavior": "Show unlock requirement, no purchases; do not deposit.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Gameplay",
+    "file": "mockups/24-storage-locked.jpg"
+  },
+  "25-collection": {
+    "title": "Item collection",
+    "where": "Merge → Collection",
+    "behavior": "Discovered items and immediate outcome previews; more distant items unknown.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Gameplay",
+    "file": "mockups/25-collection.jpg"
+  },
+  "26-world": {
+    "title": "World view",
+    "where": "World tab",
+    "behavior": "Actual 5-project state; unfinished pavilion marker, zoom/pan/reset camera. Tap to inspect; edits only in Decorate Mode.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Gameplay",
+    "file": "mockups/26-world.jpg"
+  },
+  "27-world-inspect": {
+    "title": "Inspect built structure",
+    "where": "World → tap greenhouse",
+    "behavior": "Show current style, own/renovate; enter Decorate mode for edits.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Gameplay",
+    "file": "mockups/27-world-inspect.jpg"
+  },
+  "28-projects-construction": {
+    "title": "Projects · Construction",
+    "where": "Merge or World → Projects",
+    "behavior": "Only unlocked projects actionable; completed projects remain eligible for renovation. Active target persisted.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Projects",
+    "file": "mockups/28-projects-construction.jpg"
+  },
+  "29-projects-orders": {
+    "title": "Projects · Orders",
+    "where": "Projects → Orders",
+    "behavior": "One active optional order; skip without cost, only atomic fulfillment. Points lifetime stat, not currency.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Projects",
+    "file": "mockups/29-projects-orders.jpg"
+  },
+  "30-projects-mastery": {
+    "title": "Projects · Mastery",
+    "where": "Projects → Mastery",
+    "behavior": "Permanent achievements and counters; use content conditions, no expiry.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Projects",
+    "file": "mockups/30-projects-mastery.jpg"
+  },
+  "31-construction-styles": {
+    "title": "Construction style selector",
+    "where": "Projects → choose style / tap site",
+    "behavior": "Use real style costs; select one active style. Separate per-style contributions are planned contract extension.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Construction",
+    "file": "mockups/31-construction-styles.jpg"
+  },
+  "32-construction-deliver": {
+    "title": "Construction requirements",
+    "where": "Style → requirements",
+    "behavior": "Deliver available distinct items atomically, credit per style. Partial delivery and data format must be implemented first.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Construction",
+    "file": "mockups/32-construction-deliver.jpg"
+  },
+  "33-construction-celebration": {
+    "title": "Construction celebration",
+    "where": "Final requirement delivered",
+    "behavior": "Automatic completion, actual first-completion reward; use idempotent save before animation.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Construction",
+    "file": "mockups/33-construction-celebration.jpg"
+  },
+  "34-renovation": {
+    "title": "Renovation style selector",
+    "where": "World → inspect → Renovate",
+    "behavior": "Reuse style selector: current, owned, in progress, not built. Existing structure remains until replacement completes.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Construction",
+    "file": "mockups/34-renovation.jpg"
+  },
+  "35-renovation-in-progress": {
+    "title": "Renovation requirements",
+    "where": "Select unbuilt style",
+    "behavior": "Preserve old structure until full requirements delivered; no duplicate completion rewards.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Construction",
+    "file": "mockups/35-renovation-in-progress.jpg"
+  },
+  "36-zone-celebration": {
+    "title": "Zone completion",
+    "where": "Sixth main project completed",
+    "behavior": "Stay playable; only show actual published unlocked next zone, otherwise browse or keep playing.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Construction",
+    "file": "mockups/36-zone-celebration.jpg"
+  },
+  "37-decorate-inventory": {
+    "title": "Decorate mode · inventory",
+    "where": "World → Decorate",
+    "behavior": "Scrollable drawer of owned unplaced and buildable items; no accidental edits outside mode.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Decoration",
+    "file": "mockups/37-decorate-inventory.jpg"
+  },
+  "38-decorate-place": {
+    "title": "Place decoration · valid",
+    "where": "Drawer → select/drag item → valid location",
+    "behavior": "Snap by logical grid. Confirm commits placement, Flip when compatible, Cancel preserves prior state.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Decoration",
+    "file": "mockups/38-decorate-place.jpg"
+  },
+  "39-decorate-invalid": {
+    "title": "Place decoration · invalid",
+    "where": "Placement over occupied/fixed area",
+    "behavior": "Invalid icon and text, not only color. Confirm disabled. No inventory mutation.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Decoration",
+    "file": "mockups/39-decorate-invalid.jpg"
+  },
+  "40-decorate-selected": {
+    "title": "Redecorate · selected decoration",
+    "where": "Decorate mode → tap placed item",
+    "behavior": "Move or Store, not recycle. Store returns owned instance without refund/loss.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Decoration",
+    "file": "mockups/40-decorate-selected.jpg"
+  },
+  "41-decorate-move": {
+    "title": "Redecorate · move decoration",
+    "where": "Placed object → Move",
+    "behavior": "Preview new pose while prior position is retained until confirmation; cancel restores.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Decoration",
+    "file": "mockups/41-decorate-move.jpg"
+  },
+  "42-decorate-store": {
+    "title": "Store decoration",
+    "where": "Placed object → Store",
+    "behavior": "Explicitly return the same instance to inventory; no materials returned.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Decoration",
+    "file": "mockups/42-decorate-store.jpg"
+  },
+  "43-decorate-build": {
+    "title": "Build movable decoration",
+    "where": "Drawer → Build",
+    "behavior": "Per-instance craft. Show requirements from definition; deliver atomically until partial-delivery contract is approved for extras.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Decoration",
+    "file": "mockups/43-decorate-build.jpg"
+  },
+  "44-saved-layouts": {
+    "title": "Saved layouts",
+    "where": "Decorate mode → layouts action",
+    "behavior": "Named snapshots reference owned instances, not extra copies. Apply atomically; invalid/missing ownership blocks.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Decoration",
+    "file": "mockups/44-saved-layouts.jpg"
+  },
+  "45-settings": {
+    "title": "Main settings",
+    "where": "Home gear / Quick Settings → All Settings",
+    "behavior": "Eight approved categories; no profile administration. Scroll at large text sizes.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Settings",
+    "file": "mockups/45-settings.jpg"
+  },
+  "46-settings-gameplay": {
+    "title": "Gameplay settings",
+    "where": "Settings → Gameplay",
+    "behavior": "All five approved preferences enabled by default; safely replay tutorial without resetting.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Settings",
+    "file": "mockups/46-settings-gameplay.jpg"
+  },
+  "47-settings-audio": {
+    "title": "Audio & Haptics",
+    "where": "Settings → Audio & Haptics",
+    "behavior": "Independent enable and volume; defaults 50% music, 75% effects. Mix without interrupting external audio.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Settings",
+    "file": "mockups/47-settings-audio.jpg"
+  },
+  "48-settings-appearance": {
+    "title": "Appearance",
+    "where": "Settings → Appearance",
+    "behavior": "System default; light/dark interface only. Global/zone themes independent; reduced motion takes precedence.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Settings",
+    "file": "mockups/48-settings-appearance.jpg"
+  },
+  "49-settings-accessibility": {
+    "title": "Accessibility",
+    "where": "Settings → Accessibility",
+    "behavior": "Respect OS accessibility preferences; tier labels, non-color cues, tap-to-merge, high contrast, motion and text.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Settings",
+    "file": "mockups/49-settings-accessibility.jpg"
+  },
+  "50-settings-storage": {
+    "title": "Storage & Downloads",
+    "where": "Settings → Storage & Downloads",
+    "behavior": "Device-wide installed content, per-profile saves preserved; counts example. Daily metadata checks, manual downloads only.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Settings",
+    "file": "mockups/50-settings-storage.jpg"
+  },
+  "51-storage-zones": {
+    "title": "Manage downloaded zones",
+    "where": "Storage & Downloads → Zones",
+    "behavior": "Bundled starter protected. Optional zone packages removable, progress retained; reinstallation restores.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Settings",
+    "file": "mockups/51-storage-zones.jpg"
+  },
+  "52-storage-themes": {
+    "title": "Manage downloaded themes",
+    "where": "Storage & Downloads → Themes",
+    "behavior": "Remove optional theme; if applied revert to Original; no gameplay changes.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Settings",
+    "file": "mockups/52-storage-themes.jpg"
+  },
+  "53-storage-limit": {
+    "title": "Storage limit",
+    "where": "Storage & Downloads → Storage limit",
+    "behavior": "Choose proposed presets; prevent optional installs over limit, never silently purge. Family/device authorization where applicable.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Settings",
+    "file": "mockups/53-storage-limit.jpg"
+  },
+  "54-storage-remove": {
+    "title": "Remove optional theme",
+    "where": "Downloaded themes → Remove",
+    "behavior": "Confirm, revert to Original if active, preserve game progress.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Settings",
+    "file": "mockups/54-storage-remove.jpg"
+  },
+  "55-settings-saves": {
+    "title": "Save Data & Backups",
+    "where": "Settings → Save Data & Backups",
+    "behavior": "Game-owned save only; no identity or shared credentials. v1 exports single zone; validate and require replacement confirmation.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Settings",
+    "file": "mockups/55-settings-saves.jpg"
+  },
+  "56-save-export": {
+    "title": "Export game progress",
+    "where": "Backups → Export",
+    "behavior": "Choose zone and native file destination; v1 .goodmergesave is single-zone, unencrypted, assets/credentials excluded.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Settings",
+    "file": "mockups/56-save-export.jpg"
+  },
+  "57-save-import": {
+    "title": "Import game progress",
+    "where": "Backups → Import",
+    "behavior": "Native document picker, parse/validate before staging; required compatible zone content, current profile only.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Settings",
+    "file": "mockups/57-save-import.jpg"
+  },
+  "58-save-conflict": {
+    "title": "Confirm replacement",
+    "where": "Import → review",
+    "behavior": "No automatic merge/duplicate family profile; user explicitly confirms. Keep old save if anything fails.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Settings",
+    "file": "mockups/58-save-conflict.jpg"
+  },
+  "59-save-invalid": {
+    "title": "Invalid or incompatible save",
+    "where": "Import → validation failure",
+    "behavior": "No mutation. Explain exact validation/compatibility issue and let player choose another file.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Settings",
+    "file": "mockups/59-save-invalid.jpg"
+  },
+  "60-reset-zone": {
+    "title": "Reset zone confirmation",
+    "where": "Backups → Reset zone",
+    "behavior": "Confirm explicit active player and zone; reset that zone only. Check policy and offer export first.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Settings",
+    "file": "mockups/60-reset-zone.jpg"
+  },
+  "61-reset-all": {
+    "title": "Reset all progress confirmation",
+    "where": "Backups → Reset all",
+    "behavior": "Only active player Good Merge namespace; policy gate. Never alter Family profiles or other apps. Preserve content installs.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Settings",
+    "file": "mockups/61-reset-all.jpg"
+  },
+  "62-settings-language": {
+    "title": "Language",
+    "where": "Settings → Language",
+    "behavior": "System default, English initially; fall back and update immediately. Only actual translations listed.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Settings",
+    "file": "mockups/62-settings-language.jpg"
+  },
+  "63-settings-about": {
+    "title": "About Good Merge",
+    "where": "Settings → About",
+    "behavior": "No unsolicited rating prompts. Links to Good Games, Family, privacy and licensed credits; GM tile is temporary textual branding, not app icon.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Settings",
+    "file": "mockups/63-settings-about.jpg"
+  },
+  "64-about-technical": {
+    "title": "Technical information",
+    "where": "About → Technical information",
+    "behavior": "Populate actual build, engine, schema and installed content versions. Copy diagnostics without sensitive data.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Settings",
+    "file": "mockups/64-about-technical.jpg"
+  },
+  "65-about-licenses": {
+    "title": "Credits & licenses",
+    "where": "About → Credits",
+    "behavior": "Display accurate runtime package notices, artwork provenance and repository license. No fabricated licenses.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Settings",
+    "file": "mockups/65-about-licenses.jpg"
+  },
+  "66-quick-settings": {
+    "title": "Quick Settings",
+    "where": "Gameplay gear",
+    "behavior": "Music, sound, haptics quick switches; All Settings opens full menu; resume stable play without resetting selection.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Settings",
+    "file": "mockups/66-quick-settings.jpg"
+  },
+  "67-tutorial-generate": {
+    "title": "Tutorial · generate",
+    "where": "First Garden start / Replay tutorial",
+    "behavior": "Use real zone and real progress. Skip anytime, no disposable tutorial data.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Tutorial & interruption",
+    "file": "mockups/67-tutorial-generate.jpg"
+  },
+  "68-tutorial-merge": {
+    "title": "Tutorial · merge",
+    "where": "After first generator interaction",
+    "behavior": "Drag compatible pair, or tap-select + tap; tutorial can advance by actual success.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Tutorial & interruption",
+    "file": "mockups/68-tutorial-merge.jpg"
+  },
+  "69-tutorial-deliver": {
+    "title": "Tutorial · construction",
+    "where": "First style requirements",
+    "behavior": "Guide actual delivery; preserve all progress on skip. No forced style choice.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Tutorial & interruption",
+    "file": "mockups/69-tutorial-deliver.jpg"
+  },
+  "70-save-failure": {
+    "title": "Save failure / interruption",
+    "where": "Save checkpoint failed",
+    "behavior": "Stay in safe current session, retry. Do not switch or navigate after failed save; Family shell manages forced expiry safety.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Tutorial & interruption",
+    "file": "mockups/70-save-failure.jpg"
+  },
+  "71-placement-cancel": {
+    "title": "Discard placement preview",
+    "where": "Leave Decorate during unconfirmed placement",
+    "behavior": "Pending preview only; no saved changes lost. Confirm discard or keep editing.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Tutorial & interruption",
+    "file": "mockups/71-placement-cancel.jpg"
+  },
+  "72-catalog-offline": {
+    "title": "Offline catalog",
+    "where": "Refresh failed with cached content",
+    "behavior": "Installed zone remains playable; stale catalog notice, retry when connected.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Tutorial & interruption",
+    "file": "mockups/72-catalog-offline.jpg"
+  },
+  "73-tablet-split": {
+    "title": "Adaptive tablet split view",
+    "where": "Large usable landscape viewport",
+    "behavior": "Simultaneous board/world; maximize either; board fit and state retained.",
+    "size": [
+      1120,
+      760
+    ],
+    "group": "Responsive",
+    "file": "mockups/73-tablet-split.jpg"
+  },
+  "74-desktop-split": {
+    "title": "Adaptive desktop split view",
+    "where": "Desktop wide window",
+    "behavior": "Use keyboard/pointer and normal resize; split view maximization controls. No artificial stretching.",
+    "size": [
+      1440,
+      900
+    ],
+    "group": "Responsive",
+    "file": "mockups/74-desktop-split.jpg"
+  },
+  "75-small-phone": {
+    "title": "Small phone Merge view",
+    "where": "Compact phone",
+    "behavior": "All 36 cells visible; top controls and action bar remain reachable.",
+    "size": [
+      320,
+      640
+    ],
+    "group": "Responsive",
+    "file": "mockups/75-small-phone.jpg"
+  },
+  "76-tablet-zone-library": {
+    "title": "Tablet zone library",
+    "where": "Wide Explore Zones",
+    "behavior": "Responsive multiple columns; current catalog has one actual card, second locked example illustrative only.",
+    "size": [
+      1024,
+      768
+    ],
+    "group": "Responsive",
+    "file": "mockups/76-tablet-zone-library.jpg"
+  },
+  "77-dark-mode": {
+    "title": "Dark mode Merge view",
+    "where": "Appearance dark / system dark",
+    "behavior": "Dark interface, original item art preserved; selected item contrast and icons retain state.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Responsive",
+    "file": "mockups/77-dark-mode.jpg"
+  },
+  "78-large-text": {
+    "title": "Large text settings",
+    "where": "Accessibility extra-large / platform scale",
+    "behavior": "Use scrolling with enlarged readable labels; no clipping or loss of actions.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Responsive",
+    "file": "mockups/78-large-text.jpg"
+  },
+  "79-family-frame-award": {
+    "title": "Earned avatar frame (host skin)",
+    "where": "Game achievement with configured frame reward",
+    "behavior": "Only if a configured frame award exists. Use Good.Frame registry and presentation, never award an avatar or auto-equip; sample ring placeholder.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Family shell",
+    "file": "mockups/79-family-frame-award.jpg"
+  },
+  "80-family-unavailable": {
+    "title": "Family store unavailable (host skin)",
+    "where": "Shell → store error",
+    "behavior": "Retry or open Good Family; never treat corruption/incompatible store as empty or bypass PIN.",
+    "size": [
+      390,
+      844
+    ],
+    "group": "Family shell",
+    "file": "mockups/80-family-unavailable.jpg"
+  }
+}

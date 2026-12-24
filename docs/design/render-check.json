@@ -1,0 +1,1094 @@
+[
+  {
+    "id": "01-home",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [],
+    "clipping": []
+  },
+  {
+    "id": "02-home-first",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [],
+    "clipping": []
+  },
+  {
+    "id": "03-home-christmas",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [],
+    "clipping": []
+  },
+  {
+    "id": "04-profile-picker",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [],
+    "clipping": []
+  },
+  {
+    "id": "05-profile-pin",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [],
+    "clipping": []
+  },
+  {
+    "id": "06-family-restricted",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [],
+    "clipping": []
+  },
+  {
+    "id": "07-zones",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [],
+    "clipping": []
+  },
+  {
+    "id": "08-zone-download",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [],
+    "clipping": []
+  },
+  {
+    "id": "09-zone-downloading",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [],
+    "clipping": []
+  },
+  {
+    "id": "10-zone-locked",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [],
+    "clipping": []
+  },
+  {
+    "id": "11-zone-completed",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [],
+    "clipping": []
+  },
+  {
+    "id": "12-zone-download-error",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [],
+    "clipping": []
+  },
+  {
+    "id": "13-zones-empty",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [],
+    "clipping": []
+  },
+  {
+    "id": "14-themes",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [],
+    "clipping": []
+  },
+  {
+    "id": "15-global-themes",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [],
+    "clipping": []
+  },
+  {
+    "id": "16-theme-live-preview",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [],
+    "clipping": []
+  },
+  {
+    "id": "17-merge-board",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [
+      {
+        "width": 356,
+        "height": 356,
+        "cellCount": 36
+      }
+    ],
+    "clipping": []
+  },
+  {
+    "id": "18-merge-generator",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [
+      {
+        "width": 356,
+        "height": 356,
+        "cellCount": 36
+      }
+    ],
+    "clipping": []
+  },
+  {
+    "id": "19-generator-outputs",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [
+      {
+        "width": 356,
+        "height": 356,
+        "cellCount": 36
+      }
+    ],
+    "clipping": []
+  },
+  {
+    "id": "20-board-full",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [
+      {
+        "width": 356,
+        "height": 356,
+        "cellCount": 36
+      }
+    ],
+    "clipping": []
+  },
+  {
+    "id": "21-item-detail",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [
+      {
+        "width": 356,
+        "height": 356,
+        "cellCount": 36
+      }
+    ],
+    "clipping": []
+  },
+  {
+    "id": "22-recycle-confirm",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [
+      {
+        "width": 356,
+        "height": 356,
+        "cellCount": 36
+      }
+    ],
+    "clipping": []
+  },
+  {
+    "id": "23-storage",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [
+      {
+        "width": 356,
+        "height": 356,
+        "cellCount": 36
+      }
+    ],
+    "clipping": []
+  },
+  {
+    "id": "24-storage-locked",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [
+      {
+        "width": 356,
+        "height": 356,
+        "cellCount": 36
+      }
+    ],
+    "clipping": []
+  },
+  {
+    "id": "25-collection",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [
+      {
+        "width": 356,
+        "height": 356,
+        "cellCount": 36
+      }
+    ],
+    "clipping": []
+  },
+  {
+    "id": "26-world",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [],
+    "clipping": []
+  },
+  {
+    "id": "27-world-inspect",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [],
+    "clipping": []
+  },
+  {
+    "id": "28-projects-construction",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [
+      {
+        "width": 356,
+        "height": 356,
+        "cellCount": 36
+      }
+    ],
+    "clipping": []
+  },
+  {
+    "id": "29-projects-orders",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [
+      {
+        "width": 356,
+        "height": 356,
+        "cellCount": 36
+      }
+    ],
+    "clipping": []
+  },
+  {
+    "id": "30-projects-mastery",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [
+      {
+        "width": 356,
+        "height": 356,
+        "cellCount": 36
+      }
+    ],
+    "clipping": []
+  },
+  {
+    "id": "31-construction-styles",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [],
+    "clipping": []
+  },
+  {
+    "id": "32-construction-deliver",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [
+      {
+        "width": 356,
+        "height": 356,
+        "cellCount": 36
+      }
+    ],
+    "clipping": []
+  },
+  {
+    "id": "33-construction-celebration",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [],
+    "clipping": []
+  },
+  {
+    "id": "34-renovation",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [],
+    "clipping": []
+  },
+  {
+    "id": "35-renovation-in-progress",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [],
+    "clipping": []
+  },
+  {
+    "id": "36-zone-celebration",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [],
+    "clipping": []
+  },
+  {
+    "id": "37-decorate-inventory",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [],
+    "clipping": []
+  },
+  {
+    "id": "38-decorate-place",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [],
+    "clipping": []
+  },
+  {
+    "id": "39-decorate-invalid",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [],
+    "clipping": []
+  },
+  {
+    "id": "40-decorate-selected",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [],
+    "clipping": []
+  },
+  {
+    "id": "41-decorate-move",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [],
+    "clipping": []
+  },
+  {
+    "id": "42-decorate-store",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [],
+    "clipping": []
+  },
+  {
+    "id": "43-decorate-build",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [],
+    "clipping": []
+  },
+  {
+    "id": "44-saved-layouts",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [],
+    "clipping": []
+  },
+  {
+    "id": "45-settings",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [],
+    "clipping": []
+  },
+  {
+    "id": "46-settings-gameplay",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [],
+    "clipping": []
+  },
+  {
+    "id": "47-settings-audio",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [],
+    "clipping": []
+  },
+  {
+    "id": "48-settings-appearance",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [],
+    "clipping": []
+  },
+  {
+    "id": "49-settings-accessibility",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [],
+    "clipping": []
+  },
+  {
+    "id": "50-settings-storage",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [],
+    "clipping": []
+  },
+  {
+    "id": "51-storage-zones",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [],
+    "clipping": []
+  },
+  {
+    "id": "52-storage-themes",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [],
+    "clipping": []
+  },
+  {
+    "id": "53-storage-limit",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [],
+    "clipping": []
+  },
+  {
+    "id": "54-storage-remove",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [],
+    "clipping": []
+  },
+  {
+    "id": "55-settings-saves",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [],
+    "clipping": []
+  },
+  {
+    "id": "56-save-export",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [],
+    "clipping": []
+  },
+  {
+    "id": "57-save-import",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [],
+    "clipping": []
+  },
+  {
+    "id": "58-save-conflict",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [],
+    "clipping": []
+  },
+  {
+    "id": "59-save-invalid",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [],
+    "clipping": []
+  },
+  {
+    "id": "60-reset-zone",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [],
+    "clipping": []
+  },
+  {
+    "id": "61-reset-all",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [],
+    "clipping": []
+  },
+  {
+    "id": "62-settings-language",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [],
+    "clipping": []
+  },
+  {
+    "id": "63-settings-about",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [],
+    "clipping": []
+  },
+  {
+    "id": "64-about-technical",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [],
+    "clipping": []
+  },
+  {
+    "id": "65-about-licenses",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [],
+    "clipping": []
+  },
+  {
+    "id": "66-quick-settings",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [
+      {
+        "width": 356,
+        "height": 356,
+        "cellCount": 36
+      }
+    ],
+    "clipping": []
+  },
+  {
+    "id": "67-tutorial-generate",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [
+      {
+        "width": 353,
+        "height": 353,
+        "cellCount": 36
+      }
+    ],
+    "clipping": []
+  },
+  {
+    "id": "68-tutorial-merge",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [
+      {
+        "width": 356,
+        "height": 356,
+        "cellCount": 36
+      }
+    ],
+    "clipping": []
+  },
+  {
+    "id": "69-tutorial-deliver",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [
+      {
+        "width": 356,
+        "height": 356,
+        "cellCount": 36
+      }
+    ],
+    "clipping": []
+  },
+  {
+    "id": "70-save-failure",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [
+      {
+        "width": 356,
+        "height": 356,
+        "cellCount": 36
+      }
+    ],
+    "clipping": []
+  },
+  {
+    "id": "71-placement-cancel",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [],
+    "clipping": []
+  },
+  {
+    "id": "72-catalog-offline",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [],
+    "clipping": []
+  },
+  {
+    "id": "73-tablet-split",
+    "images": [],
+    "viewport": [
+      1120,
+      760
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [
+      {
+        "width": 431,
+        "height": 431,
+        "cellCount": 36
+      }
+    ],
+    "clipping": []
+  },
+  {
+    "id": "74-desktop-split",
+    "images": [],
+    "viewport": [
+      1440,
+      900
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [
+      {
+        "width": 571,
+        "height": 571,
+        "cellCount": 36
+      }
+    ],
+    "clipping": []
+  },
+  {
+    "id": "75-small-phone",
+    "images": [],
+    "viewport": [
+      320,
+      640
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [
+      {
+        "width": 294,
+        "height": 294,
+        "cellCount": 36
+      }
+    ],
+    "clipping": []
+  },
+  {
+    "id": "76-tablet-zone-library",
+    "images": [],
+    "viewport": [
+      1024,
+      768
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [],
+    "clipping": []
+  },
+  {
+    "id": "77-dark-mode",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [
+      {
+        "width": 356,
+        "height": 356,
+        "cellCount": 36
+      }
+    ],
+    "clipping": []
+  },
+  {
+    "id": "78-large-text",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [],
+    "clipping": []
+  },
+  {
+    "id": "79-family-frame-award",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [],
+    "clipping": []
+  },
+  {
+    "id": "80-family-unavailable",
+    "images": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontal": false,
+    "scrollSections": [],
+    "board": [],
+    "clipping": []
+  }
+]

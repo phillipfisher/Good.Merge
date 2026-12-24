@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "zone/projects",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+      },
+      "nameKey": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+      },
+      "slotId": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+      },
+      "prerequisites": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+        },
+        "minItems": 0,
+        "uniqueItems": true
+      },
+      "decorations": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+        },
+        "minItems": 1,
+        "uniqueItems": true
+      },
+      "firstCompletionRewards": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+        },
+        "minItems": 0,
+        "uniqueItems": true
+      },
+      "renovationAllowed": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "id",
+      "nameKey",
+      "slotId",
+      "prerequisites",
+      "decorations",
+      "firstCompletionRewards",
+      "renovationAllowed"
+    ],
+    "additionalProperties": false
+  },
+  "minItems": 1,
+  "uniqueItems": false
+}

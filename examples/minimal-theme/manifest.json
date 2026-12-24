@@ -1,0 +1,18 @@
+{
+  "type": "theme",
+  "formatVersion": 1,
+  "packId": "22222222-2222-4222-8222-222222222222",
+  "contentVersion": "1.0.0",
+  "name": "Fixture theme",
+  "minimumEngineVersion": "1.0.0",
+  "themeId": "fixture-theme",
+  "publisher": "Good Games",
+  "preview": "assets/override.png",
+  "scope": "zone",
+  "targetZoneId": "11111111-1111-4111-8111-111111111111",
+  "minimumZoneVersion": "1.0.0",
+  "files": {
+    "assets/override.png": "8d61af0ec3a7e25f062d7d728d9716541b3e397ac56eb749b5b928ff8fa0d902",
+    "assets.json": "63fb6011659fb02b7c41dbedcb006149761fc2f32e1d34b5945f60ec8c3a9044"
+  }
+}

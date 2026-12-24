@@ -1,0 +1,3 @@
+# Theme authoring
+
+Create a separate source directory mirroring .goodmergetheme. Select zone or global scope, use existing logical asset IDs from the base registry, provide a representative preview, include only changed assets and optional visual/audio replacements of existing kinds. Match logical aspect ratio and footprint, verify all original assets fall back when not replaced. Validate with target base zone, then test switching/removing theme on populated boards and completed/renovated worlds, ensuring saved progress remains byte-for-byte unaffected by preferences. No gameplay assets requiring new item IDs, no expiry, no forced downloading. New permanent unlockable decorations belong in zone updates.

@@ -1,0 +1,20 @@
+[
+  {
+    "id": "order.one",
+    "nameKey": "order.one",
+    "repeatable": true,
+    "weight": 1,
+    "requirements": [
+      {
+        "itemId": "item.seed",
+        "quantity": 1
+      }
+    ],
+    "prerequisites": [
+      "project.one"
+    ],
+    "rewardIds": [
+      "reward.points"
+    ]
+  }
+]

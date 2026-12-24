@@ -1,0 +1,48 @@
+[
+  {
+    "id": "decor.one",
+    "nameKey": "decor.one",
+    "assetId": "decor.one",
+    "requirements": [
+      {
+        "itemId": "item.red",
+        "quantity": 1
+      }
+    ],
+    "prerequisites": [],
+    "placementType": "fixedSlot",
+    "unlockPolicy": "permanent"
+  },
+  {
+    "id": "decor.two",
+    "nameKey": "decor.two",
+    "assetId": "decor.two",
+    "requirements": [
+      {
+        "itemId": "item.blue",
+        "quantity": 1
+      }
+    ],
+    "prerequisites": [],
+    "placementType": "fixedSlot",
+    "unlockPolicy": "permanent"
+  },
+  {
+    "id": "decor.move",
+    "nameKey": "decor.move",
+    "assetId": "decor.move",
+    "requirements": [
+      {
+        "itemId": "item.box",
+        "quantity": 1
+      }
+    ],
+    "prerequisites": [],
+    "placementType": "freePlacement",
+    "unlockPolicy": "perInstance",
+    "footprint": {
+      "width": 1,
+      "height": 1
+    }
+  }
+]

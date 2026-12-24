@@ -1,0 +1,30 @@
+{
+  "formatVersion": 1,
+  "zones": [
+    {
+      "zoneId": "11111111-1111-4111-8111-111111111111",
+      "prerequisites": [],
+      "name": "Fixture zone",
+      "contentVersion": "1.0.0",
+      "minimumEngineVersion": "1.0.0",
+      "url": "https://example.invalid/fixture.goodmerge",
+      "sizeBytes": 10538,
+      "sha256": "5ae9b6234139cfe3b556f888859adb6b9c8cbc5c1b5a899457e9ec95f68df6d5"
+    }
+  ],
+  "themes": [
+    {
+      "packId": "22222222-2222-4222-8222-222222222222",
+      "themeId": "fixture-theme",
+      "scope": "zone",
+      "targetZoneId": "11111111-1111-4111-8111-111111111111",
+      "minimumZoneVersion": "1.0.0",
+      "name": "Fixture theme",
+      "contentVersion": "1.0.0",
+      "minimumEngineVersion": "1.0.0",
+      "url": "https://example.invalid/fixture.goodmergetheme",
+      "sizeBytes": 1083,
+      "sha256": "4d291afaff84aad1a409ea36f991cd645bc41ddedc71f0764c3f23f8802bda78"
+    }
+  ]
+}

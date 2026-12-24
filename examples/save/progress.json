@@ -1,0 +1,64 @@
+{
+  "board": {
+    "width": 3,
+    "height": 3,
+    "blockedCells": [],
+    "placements": [
+      {
+        "x": 0,
+        "y": 0,
+        "instanceId": "00000000-0000-4000-8000-000000000001",
+        "generatorId": "generator.one"
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "instanceId": "00000000-0000-4000-8000-000000000002",
+        "itemId": "item.seed"
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "instanceId": "00000000-0000-4000-8000-000000000003",
+        "itemId": "item.seed"
+      }
+    ]
+  },
+  "storage": {
+    "capacity": 0,
+    "items": []
+  },
+  "pendingRewards": [],
+  "unlockedGenerators": [
+    "generator.one"
+  ],
+  "unlockedRecipes": [
+    "recipe.sprout",
+    "recipe.branch",
+    "recipe.box"
+  ],
+  "unlockedProjects": [
+    "project.one"
+  ],
+  "unlockedDecorations": [],
+  "completedProjects": [],
+  "completedChallenges": [],
+  "completedOrders": [],
+  "activeOrder": null,
+  "activeConstruction": null,
+  "focusTargetItemId": null,
+  "randomProtectionCounters": [],
+  "discoveredItems": [
+    "item.seed"
+  ],
+  "discoveredRecipes": [],
+  "ownedPermanentStyles": [],
+  "ownedDecorations": [],
+  "world": {
+    "fixedSlots": {},
+    "placed": []
+  },
+  "savedLayouts": [],
+  "stats": {},
+  "rewardClaims": []
+}

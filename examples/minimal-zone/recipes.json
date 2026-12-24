@@ -1,0 +1,59 @@
+[
+  {
+    "id": "recipe.sprout",
+    "inputs": [
+      {
+        "itemId": "item.seed",
+        "quantity": 2
+      }
+    ],
+    "outputs": [
+      {
+        "itemId": "item.sprout",
+        "weight": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe.branch",
+    "inputs": [
+      {
+        "itemId": "item.sprout",
+        "quantity": 2
+      }
+    ],
+    "outputs": [
+      {
+        "itemId": "item.red",
+        "weight": 60
+      },
+      {
+        "itemId": "item.blue",
+        "weight": 40
+      }
+    ],
+    "randomProtection": {
+      "mode": "activeOrderTarget",
+      "guaranteeAfterMisses": 5
+    }
+  },
+  {
+    "id": "recipe.box",
+    "inputs": [
+      {
+        "itemId": "item.red",
+        "quantity": 1
+      },
+      {
+        "itemId": "item.blue",
+        "quantity": 1
+      }
+    ],
+    "outputs": [
+      {
+        "itemId": "item.box",
+        "weight": 1
+      }
+    ]
+  }
+]

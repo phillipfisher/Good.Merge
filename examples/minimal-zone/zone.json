@@ -1,0 +1,8 @@
+{
+  "nameKey": "zone.name",
+  "descriptionKey": "zone.description",
+  "thumbnailAssetId": "world.background",
+  "completionProjectIds": [
+    "project.one"
+  ]
+}

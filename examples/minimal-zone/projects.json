@@ -1,0 +1,16 @@
+[
+  {
+    "id": "project.one",
+    "nameKey": "project.one",
+    "slotId": "slot.one",
+    "prerequisites": [],
+    "decorations": [
+      "decor.one",
+      "decor.two"
+    ],
+    "firstCompletionRewards": [
+      "reward.storage"
+    ],
+    "renovationAllowed": true
+  }
+]

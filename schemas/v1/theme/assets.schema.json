@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "theme/assets",
+  "type": "object",
+  "additionalProperties": {
+    "type": "object",
+    "properties": {
+      "kind": {
+        "enum": [
+          "image",
+          "audio"
+        ]
+      },
+      "path": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*$"
+      }
+    },
+    "required": [
+      "kind",
+      "path"
+    ],
+    "additionalProperties": false
+  },
+  "propertyNames": {
+    "type": "string",
+    "minLength": 1,
+    "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+  }
+}

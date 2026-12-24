@@ -1,0 +1,6 @@
+{
+  "world.background": {
+    "kind": "image",
+    "path": "assets/override.png"
+  }
+}

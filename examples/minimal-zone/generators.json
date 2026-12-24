@@ -1,0 +1,18 @@
+[
+  {
+    "id": "generator.one",
+    "nameKey": "generator.one",
+    "assetId": "generator.one",
+    "movable": true,
+    "outputs": [
+      {
+        "itemId": "item.seed",
+        "weight": 80
+      },
+      {
+        "itemId": "item.sprout",
+        "weight": 20
+      }
+    ]
+  }
+]

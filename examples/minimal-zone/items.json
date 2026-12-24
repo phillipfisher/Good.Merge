@@ -1,0 +1,62 @@
+[
+  {
+    "id": "item.seed",
+    "nameKey": "item.seed",
+    "assetId": "item.seed",
+    "category": "fixture",
+    "tier": 1,
+    "discoverable": true,
+    "recyclable": true,
+    "tags": [
+      "fixture"
+    ]
+  },
+  {
+    "id": "item.sprout",
+    "nameKey": "item.sprout",
+    "assetId": "item.sprout",
+    "category": "fixture",
+    "tier": 2,
+    "discoverable": true,
+    "recyclable": true,
+    "tags": [
+      "fixture"
+    ]
+  },
+  {
+    "id": "item.red",
+    "nameKey": "item.red",
+    "assetId": "item.red",
+    "category": "fixture",
+    "tier": 3,
+    "discoverable": true,
+    "recyclable": true,
+    "tags": [
+      "fixture"
+    ]
+  },
+  {
+    "id": "item.blue",
+    "nameKey": "item.blue",
+    "assetId": "item.blue",
+    "category": "fixture",
+    "tier": 3,
+    "discoverable": true,
+    "recyclable": true,
+    "tags": [
+      "fixture"
+    ]
+  },
+  {
+    "id": "item.box",
+    "nameKey": "item.box",
+    "assetId": "item.box",
+    "category": "fixture",
+    "tier": 4,
+    "discoverable": true,
+    "recyclable": true,
+    "tags": [
+      "fixture"
+    ]
+  }
+]

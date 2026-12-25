@@ -5,6 +5,10 @@
     <Project Path="src/Good.Merge.Client/Good.Merge.Client.csproj" />
     <Project Path="src/Good.Merge.Rendering/Good.Merge.Rendering.csproj" />
     <Project Path="src/Good.Merge.Cli/Good.Merge.Cli.csproj" />
+    <!-- Needs the MAUI workloads, so it is built on its own. See docs/BUILD.md. -->
+    <Project Path="src/Good.Merge.App/Good.Merge.App.csproj">
+      <Build Project="false" />
+    </Project>
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Good.Merge.Engine.Tests/Good.Merge.Engine.Tests.csproj" />

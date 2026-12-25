@@ -4,6 +4,7 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\Good.Merge.Engine\Good.Merge.Engine.csproj" />
-    <EmbeddedResource Include="..\..\schemas\**\*.schema.json" LogicalName="schemas/%(RecursiveDir)%(Filename)%(Extension)" />
+    <!-- The same names on every build machine: the app looks them up with forward slashes. -->
+    <EmbeddedResource Include="..\..\schemas\**\*.schema.json" LogicalName="$([System.String]::Copy('schemas/%(RecursiveDir)%(Filename)%(Extension)').Replace('\', '/'))" />
   </ItemGroup>
 </Project>

@@ -1,0 +1,493 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="A11yBlocked" xml:space="preserve"><value>Closed cell</value></data>
+  <data name="A11yCanMerge" xml:space="preserve"><value>can be merged with the selected item</value></data>
+  <data name="A11yCell" xml:space="preserve"><value>row {0}, column {1}</value></data>
+  <data name="A11yEmpty" xml:space="preserve"><value>Empty</value></data>
+  <data name="A11yMerged" xml:space="preserve"><value>Merged into {0}</value></data>
+  <data name="A11yPlaced" xml:space="preserve"><value>Placed</value></data>
+  <data name="A11yProjectsReady" xml:space="preserve"><value>Projects, items are ready to deliver</value></data>
+  <data name="A11ySelected" xml:space="preserve"><value>Selected, {0}</value></data>
+  <data name="A11ySite" xml:space="preserve"><value>Building site: {0}</value></data>
+  <data name="A11yThemePreview" xml:space="preserve"><value>Preview of your world with the theme {0}</value></data>
+  <data name="About" xml:space="preserve"><value>About Good Merge</value></data>
+  <data name="AboutText" xml:space="preserve"><value>Version, credits and Good Games</value></data>
+  <data name="Accessibility" xml:space="preserve"><value>Accessibility</value></data>
+  <data name="AccessibilityNote" xml:space="preserve"><value>Every drag has a tap or keyboard alternative. Screen readers can use the whole board and world.</value></data>
+  <data name="AccessibilityText" xml:space="preserve"><value>Text, movement and controls</value></data>
+  <data name="Active" xml:space="preserve"><value>Active</value></data>
+  <data name="AfterProjects" xml:space="preserve"><value>After: {0}</value></data>
+  <data name="AllProjectsDone" xml:space="preserve"><value>Every project in this zone is complete. You can renovate any time.</value></data>
+  <data name="AllSettings" xml:space="preserve"><value>All Settings</value></data>
+  <data name="AmbientAnimations" xml:space="preserve"><value>Ambient animations</value></data>
+  <data name="AmbientAnimationsText" xml:space="preserve"><value>Subtle movement in the world.</value></data>
+  <data name="AnyOf" xml:space="preserve"><value>Any {0}</value></data>
+  <data name="AppVersion" xml:space="preserve"><value>App version</value></data>
+  <data name="Appearance" xml:space="preserve"><value>Appearance</value></data>
+  <data name="AppearanceText" xml:space="preserve"><value>Interface and world themes</value></data>
+  <data name="ApplyTheme" xml:space="preserve"><value>Apply theme</value></data>
+  <data name="Audio" xml:space="preserve"><value>Audio &amp; Haptics</value></data>
+  <data name="AudioNote" xml:space="preserve"><value>Turning off audio does not remove important game feedback.</value></data>
+  <data name="AudioText" xml:space="preserve"><value>Music, sound effects and vibration</value></data>
+  <data name="Back" xml:space="preserve"><value>Back</value></data>
+  <data name="Backups" xml:space="preserve"><value>Save Data &amp; Backups</value></data>
+  <data name="BackupsText" xml:space="preserve"><value>Export, import and reset progress</value></data>
+  <data name="BoardFullMerge" xml:space="preserve"><value>Board full · Merge or recycle an item to make space.</value></data>
+  <data name="BoardFullMergeStore" xml:space="preserve"><value>Board full · Merge, store or recycle an item to make space.</value></data>
+  <data name="BoardFullRecycle" xml:space="preserve"><value>Board full · Deliver or recycle an item to make space.</value></data>
+  <data name="BoardFullStore" xml:space="preserve"><value>Board full · Store, deliver or recycle an item to make space.</value></data>
+  <data name="Build" xml:space="preserve"><value>Build</value></data>
+  <data name="BuildAnother" xml:space="preserve"><value>Build another</value></data>
+  <data name="BuildNumber" xml:space="preserve"><value>Build number</value></data>
+  <data name="BuildText" xml:space="preserve"><value>Items are used from your board and storage.</value></data>
+  <data name="BuildTitle" xml:space="preserve"><value>Build {0}</value></data>
+  <data name="BundledStarter" xml:space="preserve"><value>Bundled starter</value></data>
+  <data name="CacheCleared" xml:space="preserve"><value>Temporary files cleared: {0}</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="CancelDownload" xml:space="preserve"><value>Cancel download</value></data>
+  <data name="CatalogOffline" xml:space="preserve"><value>Offline · Showing last downloaded catalog.</value></data>
+  <data name="Celebrations" xml:space="preserve"><value>Construction celebrations</value></data>
+  <data name="CelebrationsText" xml:space="preserve"><value>Show completion celebrations.</value></data>
+  <data name="Cellular" xml:space="preserve"><value>Download over cellular</value></data>
+  <data name="CellularText" xml:space="preserve"><value>Wi-Fi only when off.</value></data>
+  <data name="ChallengeDone" xml:space="preserve"><value>Complete · {0} of {1}</value></data>
+  <data name="ChallengeProgress" xml:space="preserve"><value>{0} of {1}</value></data>
+  <data name="ChangeStyle" xml:space="preserve"><value>Change style</value></data>
+  <data name="CheckContent" xml:space="preserve"><value>Check for new content</value></data>
+  <data name="ChooseAnother" xml:space="preserve"><value>Choose another file</value></data>
+  <data name="ChooseDestination" xml:space="preserve"><value>Choose destination</value></data>
+  <data name="ChooseStyle" xml:space="preserve"><value>Choose style</value></data>
+  <data name="ChooseStyleHint" xml:space="preserve"><value>Choose a style. You can build the others later.</value></data>
+  <data name="ChooseStyleText" xml:space="preserve"><value>Choose a style to begin.</value></data>
+  <data name="ClearCache" xml:space="preserve"><value>Clear temporary cache</value></data>
+  <data name="ClearCacheText" xml:space="preserve"><value>Preserves installed content and saves</value></data>
+  <data name="Close" xml:space="preserve"><value>Close</value></data>
+  <data name="Collection" xml:space="preserve"><value>Collection</value></data>
+  <data name="CompletedProjects" xml:space="preserve"><value>Completed projects</value></data>
+  <data name="Confirm" xml:space="preserve"><value>Confirm</value></data>
+  <data name="ConfirmRecycling" xml:space="preserve"><value>Confirm recycling</value></data>
+  <data name="ConfirmRecyclingText" xml:space="preserve"><value>Ask before recycling items.</value></data>
+  <data name="Construction" xml:space="preserve"><value>Construction</value></data>
+  <data name="Contact" xml:space="preserve"><value>Contact &amp; feedback</value></data>
+  <data name="ContactText" xml:space="preserve"><value>Opens the project page in your browser</value></data>
+  <data name="ContentUpToDate" xml:space="preserve"><value>You have the latest catalog.</value></data>
+  <data name="Continue" xml:space="preserve"><value>Continue</value></data>
+  <data name="ContinuePlaying" xml:space="preserve"><value>Continue Playing</value></data>
+  <data name="Copied" xml:space="preserve"><value>Copied</value></data>
+  <data name="CopyTechnical" xml:space="preserve"><value>Copy technical information</value></data>
+  <data name="Credits" xml:space="preserve"><value>Credits &amp; open-source licenses</value></data>
+  <data name="CurrentProgress" xml:space="preserve"><value>Current progress of {0}</value></data>
+  <data name="CurrentStyle" xml:space="preserve"><value>Current style</value></data>
+  <data name="CustomLimit" xml:space="preserve"><value>Custom limit</value></data>
+  <data name="CustomLimitInvalid" xml:space="preserve"><value>Enter a whole number of at least 10 MB.</value></data>
+  <data name="CustomLimitText" xml:space="preserve"><value>Enter a limit in MB.</value></data>
+  <data name="DailyRefresh" xml:space="preserve"><value>Refresh catalog daily</value></data>
+  <data name="DailyRefreshText" xml:space="preserve"><value>Looks for new zones and themes at most once a day.</value></data>
+  <data name="DamagedSaveText" xml:space="preserve"><value>The saved progress of this zone and its backup cannot be read. If you start again, the damaged files are kept on this device and are not deleted. You can also go to Settings and import an exported save.</value></data>
+  <data name="DamagedSaveTitle" xml:space="preserve"><value>Progress cannot be read</value></data>
+  <data name="Dark" xml:space="preserve"><value>Dark</value></data>
+  <data name="Decorate" xml:space="preserve"><value>Decorate</value></data>
+  <data name="DecorateHint" xml:space="preserve"><value>Tap a decoration or select one below</value></data>
+  <data name="DecorationLocked" xml:space="preserve"><value>This decoration is not unlocked yet.</value></data>
+  <data name="DecorationTapHint" xml:space="preserve"><value>Choose Decorate to move or store decorations.</value></data>
+  <data name="Decorations" xml:space="preserve"><value>Decorations</value></data>
+  <data name="Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="DeleteLayout" xml:space="preserve"><value>Delete layout {0}</value></data>
+  <data name="DeleteLayoutText" xml:space="preserve"><value>“{0}” will be removed. Your decorations and your world stay as they are.</value></data>
+  <data name="DeleteLayoutTitle" xml:space="preserve"><value>Delete saved layout?</value></data>
+  <data name="DeliverItems" xml:space="preserve"><value>Deliver Available Items</value></data>
+  <data name="DeliverOrder" xml:space="preserve"><value>Deliver order</value></data>
+  <data name="DeliveredProgress" xml:space="preserve"><value>{0} of {1} delivered</value></data>
+  <data name="Details" xml:space="preserve"><value>Details</value></data>
+  <data name="DevelopedBy" xml:space="preserve"><value>Developed by Phillip Fisher</value></data>
+  <data name="DiscardPreview" xml:space="preserve"><value>Discard preview</value></data>
+  <data name="DiscardText" xml:space="preserve"><value>The decoration goes back to where it was. Nothing is lost.</value></data>
+  <data name="DiscardTitle" xml:space="preserve"><value>Cancel placement?</value></data>
+  <data name="DiscoveredCount" xml:space="preserve"><value>{0} of {1} discovered</value></data>
+  <data name="Done" xml:space="preserve"><value>Done</value></data>
+  <data name="Download" xml:space="preserve"><value>Download</value></data>
+  <data name="DownloadFailedText" xml:space="preserve"><value>{0} could not be downloaded. {1} Nothing already on this device was changed.</value></data>
+  <data name="DownloadFailedTitle" xml:space="preserve"><value>Download unsuccessful</value></data>
+  <data name="DownloadedThemes" xml:space="preserve"><value>Downloaded themes</value></data>
+  <data name="DownloadedZones" xml:space="preserve"><value>Downloaded zones</value></data>
+  <data name="Downloading" xml:space="preserve"><value>Downloading · {0}%</value></data>
+  <data name="EngineVersion" xml:space="preserve"><value>Engine version</value></data>
+  <data name="ErrorCellular" xml:space="preserve"><value>Downloads over cellular are turned off in Settings.</value></data>
+  <data name="ErrorDamaged" xml:space="preserve"><value>The downloaded file was incomplete or damaged.</value></data>
+  <data name="ErrorDeviceFull" xml:space="preserve"><value>There is not enough free space on this device.</value></data>
+  <data name="ErrorIncompatible" xml:space="preserve"><value>The new version does not fit your saved progress.</value></data>
+  <data name="ErrorNeedsUpdate" xml:space="preserve"><value>This content needs a newer version of Good Merge.</value></data>
+  <data name="ErrorOffline" xml:space="preserve"><value>There is no internet connection.</value></data>
+  <data name="ErrorStorageLimit" xml:space="preserve"><value>It would exceed your storage limit in Settings.</value></data>
+  <data name="ErrorUnavailable" xml:space="preserve"><value>The download is not available right now.</value></data>
+  <data name="ExploreZones" xml:space="preserve"><value>Explore Zones</value></data>
+  <data name="ExploreZonesText" xml:space="preserve"><value>Choose a world to build and decorate.</value></data>
+  <data name="Export" xml:space="preserve"><value>Export</value></data>
+  <data name="ExportDone" xml:space="preserve"><value>Save exported</value></data>
+  <data name="ExportFailedText" xml:space="preserve"><value>The file could not be written. Your progress on this device is unchanged.</value></data>
+  <data name="ExportFailedTitle" xml:space="preserve"><value>Export unsuccessful</value></data>
+  <data name="ExportFirst" xml:space="preserve"><value>Export a backup first</value></data>
+  <data name="ExportNote" xml:space="preserve"><value>The file contains game progress only. It has no name, picture or PIN of the player.</value></data>
+  <data name="ExportText" xml:space="preserve"><value>Export a selected zone</value></data>
+  <data name="ExportedAt" xml:space="preserve"><value>Exported {0:d}</value></data>
+  <data name="ExtraLarge" xml:space="preserve"><value>Extra large</value></data>
+  <data name="FailBoardFull" xml:space="preserve"><value>The board is full.</value></data>
+  <data name="FailInvalidCell" xml:space="preserve"><value>Items cannot go there.</value></data>
+  <data name="FailInvalidLayout" xml:space="preserve"><value>This layout does not fit your world any more.</value></data>
+  <data name="FailInvalidName" xml:space="preserve"><value>Enter a name for the layout.</value></data>
+  <data name="FailMissingItems" xml:space="preserve"><value>The needed items are not ready yet.</value></data>
+  <data name="FailNoRecipe" xml:space="preserve"><value>These two do not merge.</value></data>
+  <data name="FailOccupied" xml:space="preserve"><value>Something is already there.</value></data>
+  <data name="FailOther" xml:space="preserve"><value>That is not possible right now.</value></data>
+  <data name="FailOutsideArea" xml:space="preserve"><value>Decorations go inside the marked areas.</value></data>
+  <data name="FailStorageFull" xml:space="preserve"><value>Storage is full.</value></data>
+  <data name="FailStorageLocked" xml:space="preserve"><value>Storage is not unlocked yet.</value></data>
+  <data name="FailTooMany" xml:space="preserve"><value>You already have as many of these as possible.</value></data>
+  <data name="FilterAll" xml:space="preserve"><value>All</value></data>
+  <data name="FilterBuildable" xml:space="preserve"><value>Buildable</value></data>
+  <data name="FilterCompleted" xml:space="preserve"><value>Completed</value></data>
+  <data name="FilterDownloaded" xml:space="preserve"><value>Downloaded</value></data>
+  <data name="FilterInProgress" xml:space="preserve"><value>In progress</value></data>
+  <data name="FilterNotStarted" xml:space="preserve"><value>Not started</value></data>
+  <data name="FilterOwned" xml:space="preserve"><value>Owned</value></data>
+  <data name="Flip" xml:space="preserve"><value>Flip</value></data>
+  <data name="Focused" xml:space="preserve"><value>Focused</value></data>
+  <data name="FrameVersion" xml:space="preserve"><value>Good.Frame version</value></data>
+  <data name="Gameplay" xml:space="preserve"><value>Gameplay</value></data>
+  <data name="GameplayText" xml:space="preserve"><value>Controls, hints and tutorial</value></data>
+  <data name="Generate" xml:space="preserve"><value>Generate</value></data>
+  <data name="GeneratorUnlimited" xml:space="preserve"><value>Generator · Unlimited use</value></data>
+  <data name="GlobalThemes" xml:space="preserve"><value>Global themes</value></data>
+  <data name="GoodFamily" xml:space="preserve"><value>Good Family</value></data>
+  <data name="GoodFamilyText" xml:space="preserve"><value>Manage players and parental controls</value></data>
+  <data name="GoodGames" xml:space="preserve"><value>Explore Good Games</value></data>
+  <data name="GoodGamesText" xml:space="preserve"><value>More free games without ads</value></data>
+  <data name="GuaranteeText" xml:space="preserve"><value>At the latest after {0} other results, the next merge gives the focused or a needed outcome.</value></data>
+  <data name="Haptics" xml:space="preserve"><value>Haptics</value></data>
+  <data name="HapticsText" xml:space="preserve"><value>Gentle gameplay vibration.</value></data>
+  <data name="HighContrast" xml:space="preserve"><value>High contrast</value></data>
+  <data name="HighContrastText" xml:space="preserve"><value>Stronger edges and text.</value></data>
+  <data name="HowToMake" xml:space="preserve"><value>How to make it</value></data>
+  <data name="Import" xml:space="preserve"><value>Import</value></data>
+  <data name="ImportDone" xml:space="preserve"><value>Save imported</value></data>
+  <data name="ImportFailedText" xml:space="preserve"><value>Your previous progress is unchanged.</value></data>
+  <data name="ImportFailedTitle" xml:space="preserve"><value>Import unsuccessful</value></data>
+  <data name="ImportInvalid" xml:space="preserve"><value>The file is damaged or is not a Good Merge save.</value></data>
+  <data name="ImportInvalidTitle" xml:space="preserve"><value>Cannot import this save</value></data>
+  <data name="ImportNeedsApp" xml:space="preserve"><value>It was made with a newer version of Good Merge. Update the app first.</value></data>
+  <data name="ImportNeedsNewerZone" xml:space="preserve"><value>It was made with a newer version of this zone. Update the zone first.</value></data>
+  <data name="ImportNeedsZone" xml:space="preserve"><value>Download {0} first, then import the save again.</value></data>
+  <data name="ImportReplaces" xml:space="preserve"><value>Importing replaces this player's existing {0} progress.</value></data>
+  <data name="ImportText" xml:space="preserve"><value>Restore a compatible zone save</value></data>
+  <data name="ImportUnchanged" xml:space="preserve"><value>Your existing progress was not changed.</value></data>
+  <data name="ImportUnreadable" xml:space="preserve"><value>The file could not be opened.</value></data>
+  <data name="ImportedProgress" xml:space="preserve"><value>Progress in this file</value></data>
+  <data name="IncludedWith" xml:space="preserve"><value>Included with {0}</value></data>
+  <data name="Indicators" xml:space="preserve"><value>Color-independent indicators</value></data>
+  <data name="IndicatorsText" xml:space="preserve"><value>Shapes and marks in addition to color.</value></data>
+  <data name="Installed" xml:space="preserve"><value>Installed</value></data>
+  <data name="InstalledContent" xml:space="preserve"><value>Installed content</value></data>
+  <data name="InterfaceMode" xml:space="preserve"><value>Interface mode</value></data>
+  <data name="InterfaceText" xml:space="preserve"><value>Interface text</value></data>
+  <data name="InterfaceTheme" xml:space="preserve"><value>Interface theme</value></data>
+  <data name="ItemsReady" xml:space="preserve"><value>{0} items ready to deliver.</value></data>
+  <data name="KeepEditing" xml:space="preserve"><value>Keep editing</value></data>
+  <data name="KeepItem" xml:space="preserve"><value>Keep item</value></data>
+  <data name="KeepPlaced" xml:space="preserve"><value>Keep placed</value></data>
+  <data name="KeepPlaying" xml:space="preserve"><value>Keep playing</value></data>
+  <data name="Language" xml:space="preserve"><value>Language</value></data>
+  <data name="LanguageNote" xml:space="preserve"><value>More languages appear here when they are ready.</value></data>
+  <data name="LanguageText" xml:space="preserve"><value>Display language</value></data>
+  <data name="Large" xml:space="preserve"><value>Large</value></data>
+  <data name="LastChecked" xml:space="preserve"><value>Last checked {0:g}</value></data>
+  <data name="LaterProjects" xml:space="preserve"><value>Later projects</value></data>
+  <data name="LayoutDefault" xml:space="preserve"><value>Layout {0}</value></data>
+  <data name="LayoutInfo" xml:space="preserve"><value>{0} buildings · {1} decorations</value></data>
+  <data name="LayoutName" xml:space="preserve"><value>Layout name</value></data>
+  <data name="LayoutRestored" xml:space="preserve"><value>{0} restored</value></data>
+  <data name="LayoutSaved" xml:space="preserve"><value>Layout saved</value></data>
+  <data name="Layouts" xml:space="preserve"><value>Layouts</value></data>
+  <data name="LayoutsText" xml:space="preserve"><value>Switching a layout keeps all owned decorations.</value></data>
+  <data name="LifetimePoints" xml:space="preserve"><value>+{0} lifetime points</value></data>
+  <data name="Light" xml:space="preserve"><value>Light</value></data>
+  <data name="LinkFailedTitle" xml:space="preserve"><value>The page could not be opened</value></data>
+  <data name="Locked" xml:space="preserve"><value>Locked</value></data>
+  <data name="MadeByGenerator" xml:space="preserve"><value>Tap the {0}</value></data>
+  <data name="ManageThemes" xml:space="preserve"><value>Manage downloaded themes</value></data>
+  <data name="ManageZones" xml:space="preserve"><value>Manage downloaded zones</value></data>
+  <data name="Mastery" xml:space="preserve"><value>Mastery</value></data>
+  <data name="MasteryChallenges" xml:space="preserve"><value>Mastery challenges</value></data>
+  <data name="MasteryText" xml:space="preserve"><value>Challenges are optional and never expire.</value></data>
+  <data name="MaximizeMerge" xml:space="preserve"><value>Maximize Merge</value></data>
+  <data name="MaximizeWorld" xml:space="preserve"><value>Maximize World</value></data>
+  <data name="Merge" xml:space="preserve"><value>Merge</value></data>
+  <data name="MergeHints" xml:space="preserve"><value>Merge hints</value></data>
+  <data name="MergeHintsText" xml:space="preserve"><value>Highlight possible merges.</value></data>
+  <data name="MergeSame" xml:space="preserve"><value>Merge 2 × {0}</value></data>
+  <data name="MergeTwo" xml:space="preserve"><value>Merge {0} + {1}</value></data>
+  <data name="Move" xml:space="preserve"><value>Move</value></data>
+  <data name="MoveDown" xml:space="preserve"><value>Down</value></data>
+  <data name="MoveLeft" xml:space="preserve"><value>Left</value></data>
+  <data name="MoveRight" xml:space="preserve"><value>Right</value></data>
+  <data name="MoveUp" xml:space="preserve"><value>Up</value></data>
+  <data name="Music" xml:space="preserve"><value>Music</value></data>
+  <data name="MusicText" xml:space="preserve"><value>Relaxing instrumental music.</value></data>
+  <data name="MusicVolume" xml:space="preserve"><value>Music volume</value></data>
+  <data name="NeverChecked" xml:space="preserve"><value>Not checked yet</value></data>
+  <data name="NewContent" xml:space="preserve"><value>New content is available.</value></data>
+  <data name="NewWorld" xml:space="preserve"><value>A new world awaits</value></data>
+  <data name="Next" xml:space="preserve"><value>Next</value></data>
+  <data name="NextOutcome" xml:space="preserve"><value>Next outcome</value></data>
+  <data name="NextProject" xml:space="preserve"><value>Next project</value></data>
+  <data name="NextProjectLine" xml:space="preserve"><value>Your next project: {0}</value></data>
+  <data name="NoBuildableDecorations" xml:space="preserve"><value>You do not have the items for a decoration yet.</value></data>
+  <data name="NoGlobalThemesText" xml:space="preserve"><value>New themes will appear here when published.</value></data>
+  <data name="NoGlobalThemesTitle" xml:space="preserve"><value>No additional interface themes</value></data>
+  <data name="NoLayouts" xml:space="preserve"><value>No saved layouts yet. Save the current one to try something new safely.</value></data>
+  <data name="NoOpenProjects" xml:space="preserve"><value>No project is open right now.</value></data>
+  <data name="NoOrdersText" xml:space="preserve"><value>Orders appear while you play.</value></data>
+  <data name="NoOrdersTitle" xml:space="preserve"><value>No order right now</value></data>
+  <data name="NoOwnedDecorations" xml:space="preserve"><value>All your decorations are placed.</value></data>
+  <data name="NoProgress" xml:space="preserve"><value>No saved progress yet</value></data>
+  <data name="NoProgressText" xml:space="preserve"><value>Start a zone first.</value></data>
+  <data name="NoThemesText" xml:space="preserve"><value>Themes you download appear here.</value></data>
+  <data name="NoThemesTitle" xml:space="preserve"><value>No downloaded themes</value></data>
+  <data name="NoZonesCompleted" xml:space="preserve"><value>Complete all projects of a zone to see it here.</value></data>
+  <data name="NoZonesText" xml:space="preserve"><value>No zone matches this filter.</value></data>
+  <data name="NoZonesTitle" xml:space="preserve"><value>Nothing here yet</value></data>
+  <data name="NotDownloaded" xml:space="preserve"><value>{0} · Not downloaded</value></data>
+  <data name="NothingReady" xml:space="preserve"><value>Merge items on the board to get what this project needs.</value></data>
+  <data name="NothingSelected" xml:space="preserve"><value>Nothing selected</value></data>
+  <data name="NothingSelectedDrag" xml:space="preserve"><value>Tap a generator to create items. Drag one item onto another to merge.</value></data>
+  <data name="NothingSelectedTap" xml:space="preserve"><value>Tap a generator to create items. Tap an item, then another one to merge.</value></data>
+  <data name="Ok" xml:space="preserve"><value>OK</value></data>
+  <data name="OneItemReady" xml:space="preserve"><value>1 item ready to deliver.</value></data>
+  <data name="OrderOnce" xml:space="preserve"><value>Optional order</value></data>
+  <data name="OrderRepeatable" xml:space="preserve"><value>Optional repeatable order</value></data>
+  <data name="OrderStats" xml:space="preserve"><value>{0} orders completed · {1} lifetime points</value></data>
+  <data name="Orders" xml:space="preserve"><value>Orders</value></data>
+  <data name="OrdersOptional" xml:space="preserve"><value>Optional orders never block zone progression.</value></data>
+  <data name="Original" xml:space="preserve"><value>Original</value></data>
+  <data name="OriginalInterface" xml:space="preserve"><value>Included interface appearance</value></data>
+  <data name="OutputPreview" xml:space="preserve"><value>Generator output preview</value></data>
+  <data name="OutputPreviewText" xml:space="preserve"><value>Show possible generator outputs.</value></data>
+  <data name="Outputs" xml:space="preserve"><value>Outputs</value></data>
+  <data name="OwnedCount" xml:space="preserve"><value>{0} owned</value></data>
+  <data name="Philosophy" xml:space="preserve"><value>Our philosophy</value></data>
+  <data name="PhilosophyText" xml:space="preserve"><value>Good Merge is completely free.
+
+## No ads, no purchases
+
+There is nothing to buy and nothing to watch.
+
+## No waiting
+
+Generators never run out and nothing takes time to finish. Play as long or as short as you like. The game never asks you to come back.
+
+## No accounts
+
+Everything works offline and stays on your device. The internet is only used to download new zones and themes.
+
+## Fair chances
+
+When a merge has several outcomes, the game shows the real chances, and you always get what you need after a few tries.
+
+## For the whole family
+
+Every player has their own progress. Parents manage players in Good Family.</value></data>
+  <data name="Place" xml:space="preserve"><value>Place</value></data>
+  <data name="PlacedDecoration" xml:space="preserve"><value>Placed decoration</value></data>
+  <data name="PlacementFits" xml:space="preserve"><value>Placement fits</value></data>
+  <data name="PlacementHintInvalid" xml:space="preserve"><value>Choose another spot</value></data>
+  <data name="PlacementHintValid" xml:space="preserve"><value>Valid location · Confirm to place</value></data>
+  <data name="PlacementOccupied" xml:space="preserve"><value>Something is already there</value></data>
+  <data name="PlacementOutside" xml:space="preserve"><value>Outside the marked areas</value></data>
+  <data name="PlacementText" xml:space="preserve"><value>Tap or drag in the world to move it</value></data>
+  <data name="PlatformName" xml:space="preserve"><value>Platform</value></data>
+  <data name="PossibleOutputs" xml:space="preserve"><value>Possible outputs</value></data>
+  <data name="Preview" xml:space="preserve"><value>Preview</value></data>
+  <data name="PreviewOnly" xml:space="preserve"><value>Preview only · Not applied</value></data>
+  <data name="Privacy" xml:space="preserve"><value>Privacy policy</value></data>
+  <data name="ProgressSaved" xml:space="preserve"><value>Progress saved</value></data>
+  <data name="ProgressSavedText" xml:space="preserve"><value>Automatic local saving enabled for {0}</value></data>
+  <data name="ProjectComplete" xml:space="preserve"><value>Project complete!</value></data>
+  <data name="Projects" xml:space="preserve"><value>Projects</value></data>
+  <data name="ProjectsComplete" xml:space="preserve"><value>{0} of {1} projects complete</value></data>
+  <data name="ProjectsProgress" xml:space="preserve"><value>{0} of {1} projects</value></data>
+  <data name="QuickSettings" xml:space="preserve"><value>Quick Settings</value></data>
+  <data name="ReadyToDeliver" xml:space="preserve"><value>Ready to deliver</value></data>
+  <data name="RecoveredFromBackup" xml:space="preserve"><value>Your progress was restored from the automatic backup.</value></data>
+  <data name="Recycle" xml:space="preserve"><value>Recycle</value></data>
+  <data name="RecycleText" xml:space="preserve"><value>This item will be permanently removed from your board.</value></data>
+  <data name="RecycleTitle" xml:space="preserve"><value>Recycle {0}?</value></data>
+  <data name="ReduceMotion" xml:space="preserve"><value>Reduce motion</value></data>
+  <data name="ReduceMotionText" xml:space="preserve"><value>Minimize movement and animations.</value></data>
+  <data name="Remove" xml:space="preserve"><value>Remove</value></data>
+  <data name="RemoveFailedText" xml:space="preserve"><value>The files are in use. Restart the app and try again.</value></data>
+  <data name="RemoveFailedTitle" xml:space="preserve"><value>Could not remove</value></data>
+  <data name="RemoveThemeText" xml:space="preserve"><value>This frees {0}. You can download the theme again at any time.</value></data>
+  <data name="RemoveThemesNote" xml:space="preserve"><value>Removing a theme returns its zone to the original look. It never changes progress.</value></data>
+  <data name="RemoveTitle" xml:space="preserve"><value>Remove {0}?</value></data>
+  <data name="RemoveZoneText" xml:space="preserve"><value>This frees {0}. Saved progress stays on this device and returns when you download the zone again.</value></data>
+  <data name="RemoveZonesNote" xml:space="preserve"><value>Removing optional zone files never removes saved progress.</value></data>
+  <data name="Removed" xml:space="preserve"><value>{0} removed</value></data>
+  <data name="Renovate" xml:space="preserve"><value>Renovate</value></data>
+  <data name="RenovateText" xml:space="preserve"><value>Choose another style. Styles you built stay yours.</value></data>
+  <data name="RenovateTitle" xml:space="preserve"><value>Renovate</value></data>
+  <data name="RenovationComplete" xml:space="preserve"><value>Renovation complete!</value></data>
+  <data name="RenovationKeeps" xml:space="preserve"><value>Your current building stays until the new style is finished.</value></data>
+  <data name="Replace" xml:space="preserve"><value>Replace progress</value></data>
+  <data name="ReplaceText" xml:space="preserve"><value>The current progress of {0} in this zone will be replaced. This cannot be undone.</value></data>
+  <data name="ReplaceTitle" xml:space="preserve"><value>Replace {0} progress?</value></data>
+  <data name="ReplayTutorial" xml:space="preserve"><value>Replay tutorial</value></data>
+  <data name="ReplayTutorialQuestion" xml:space="preserve"><value>The tips appear again while you play. Your progress stays as it is.</value></data>
+  <data name="ReplayTutorialText" xml:space="preserve"><value>Practice using your current game.</value></data>
+  <data name="Required" xml:space="preserve"><value>Required</value></data>
+  <data name="RequiredItems" xml:space="preserve"><value>Required items</value></data>
+  <data name="RequirementDone" xml:space="preserve"><value>Delivered</value></data>
+  <data name="RequirementStatus" xml:space="preserve"><value>{0} available · {1} delivered</value></data>
+  <data name="ResetAll" xml:space="preserve"><value>Reset all progress</value></data>
+  <data name="ResetAllAction" xml:space="preserve"><value>Reset all</value></data>
+  <data name="ResetAllQuestion" xml:space="preserve"><value>This permanently deletes the Good Merge progress of {0} in every zone. Downloads, settings and other players are not affected.</value></data>
+  <data name="ResetAllText" xml:space="preserve"><value>Only the active Good Merge player</value></data>
+  <data name="ResetAllTitle" xml:space="preserve"><value>Reset all progress?</value></data>
+  <data name="ResetCamera" xml:space="preserve"><value>Show the whole world</value></data>
+  <data name="ResetDone" xml:space="preserve"><value>Progress was reset</value></data>
+  <data name="ResetFailedText" xml:space="preserve"><value>The files could not be deleted. Your progress is unchanged.</value></data>
+  <data name="ResetFailedTitle" xml:space="preserve"><value>Reset unsuccessful</value></data>
+  <data name="ResetNote" xml:space="preserve"><value>Resetting deletes the board, storage, buildings, decorations and saved layouts of this zone.</value></data>
+  <data name="ResetQuestion" xml:space="preserve"><value>This permanently deletes the progress of {0} in this zone. It cannot be undone.</value></data>
+  <data name="ResetTitle" xml:space="preserve"><value>Reset {0}?</value></data>
+  <data name="ResetZone" xml:space="preserve"><value>Reset a zone</value></data>
+  <data name="ResetZoneAction" xml:space="preserve"><value>Reset zone</value></data>
+  <data name="ResetZoneText" xml:space="preserve"><value>Start that zone again</value></data>
+  <data name="Restore" xml:space="preserve"><value>Restore</value></data>
+  <data name="RestoreSelected" xml:space="preserve"><value>Restore selected</value></data>
+  <data name="RestoreText" xml:space="preserve"><value>Your world changes to “{0}”. Save the current layout first if you want to keep it.</value></data>
+  <data name="RestoreTitle" xml:space="preserve"><value>Restore layout?</value></data>
+  <data name="Resume" xml:space="preserve"><value>Resume</value></data>
+  <data name="Retrieve" xml:space="preserve"><value>Retrieve</value></data>
+  <data name="RetrieveHint" xml:space="preserve"><value>Goes to a free cell of the board.</value></data>
+  <data name="RetryCatalog" xml:space="preserve"><value>Retry catalog refresh</value></data>
+  <data name="RetrySave" xml:space="preserve"><value>Retry save</value></data>
+  <data name="ReviewReplacement" xml:space="preserve"><value>Review replacement</value></data>
+  <data name="Revisit" xml:space="preserve"><value>Revisit</value></data>
+  <data name="Reward" xml:space="preserve"><value>Reward</value></data>
+  <data name="RewardBoard" xml:space="preserve"><value>More space on the board</value></data>
+  <data name="RewardNew" xml:space="preserve"><value>New: {0}</value></data>
+  <data name="RewardRecipe" xml:space="preserve"><value>New recipe: {0}</value></data>
+  <data name="RewardStorage" xml:space="preserve"><value>+{0} storage slots</value></data>
+  <data name="RuntimeVersion" xml:space="preserve"><value>.NET version</value></data>
+  <data name="SameGameplay" xml:space="preserve"><value>A new look for the same world.</value></data>
+  <data name="SameProgress" xml:space="preserve"><value>Same buildings, layout and progress</value></data>
+  <data name="Save" xml:space="preserve"><value>Save</value></data>
+  <data name="SaveFailedText" xml:space="preserve"><value>Your latest changes have not been confirmed on disk. Try saving again before leaving this game.</value></data>
+  <data name="SaveFailedTitle" xml:space="preserve"><value>Progress could not be saved</value></data>
+  <data name="SaveLayout" xml:space="preserve"><value>Save current layout</value></data>
+  <data name="SaveLayoutText" xml:space="preserve"><value>Give this layout a name.</value></data>
+  <data name="SaveRecovered" xml:space="preserve"><value>Progress saved</value></data>
+  <data name="Saved" xml:space="preserve"><value>Saved</value></data>
+  <data name="SavedLayouts" xml:space="preserve"><value>Saved layouts</value></data>
+  <data name="Selected" xml:space="preserve"><value>Selected</value></data>
+  <data name="SelectedFile" xml:space="preserve"><value>Selected file</value></data>
+  <data name="Settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="ShowAllZones" xml:space="preserve"><value>Show all zones</value></data>
+  <data name="SizeKb" xml:space="preserve"><value>{0:0} KB</value></data>
+  <data name="SizeMb" xml:space="preserve"><value>{0:0.0} MB</value></data>
+  <data name="SkipOrder" xml:space="preserve"><value>Skip order</value></data>
+  <data name="SkipTutorial" xml:space="preserve"><value>Skip tutorial</value></data>
+  <data name="Slogan" xml:space="preserve"><value>Good games. No ads. No strings attached.</value></data>
+  <data name="Sound" xml:space="preserve"><value>Sound effects</value></data>
+  <data name="SoundText" xml:space="preserve"><value>Merge, construction and interface sounds.</value></data>
+  <data name="SoundVolume" xml:space="preserve"><value>Sound volume</value></data>
+  <data name="SplitView" xml:space="preserve"><value>Split view</value></data>
+  <data name="Start" xml:space="preserve"><value>Start</value></data>
+  <data name="StartAgain" xml:space="preserve"><value>Start again</value></data>
+  <data name="StartPlaying" xml:space="preserve"><value>Start Playing</value></data>
+  <data name="StatusCurrent" xml:space="preserve"><value>Current</value></data>
+  <data name="StatusInProgress" xml:space="preserve"><value>In progress</value></data>
+  <data name="StatusNotBuilt" xml:space="preserve"><value>Not built</value></data>
+  <data name="StatusOwned" xml:space="preserve"><value>Owned</value></data>
+  <data name="StayHere" xml:space="preserve"><value>Stay here</value></data>
+  <data name="Storage" xml:space="preserve"><value>Storage</value></data>
+  <data name="StorageDownloads" xml:space="preserve"><value>Storage &amp; Downloads</value></data>
+  <data name="StorageDownloadsText" xml:space="preserve"><value>Manage downloaded content</value></data>
+  <data name="StorageEmpty" xml:space="preserve"><value>Storage is empty. Select an item on the board and choose Store.</value></data>
+  <data name="StorageFree" xml:space="preserve"><value>{0} available</value></data>
+  <data name="StorageLimit" xml:space="preserve"><value>Storage limit</value></data>
+  <data name="StorageLimitNote" xml:space="preserve"><value>Existing content will not be deleted if you lower the limit.</value></data>
+  <data name="StorageLimitText" xml:space="preserve"><value>No automatic deletion</value></data>
+  <data name="StorageLockedPlain" xml:space="preserve"><value>This zone does not have storage yet.</value></data>
+  <data name="StorageLockedText" xml:space="preserve"><value>Complete the project {0} to unlock storage.</value></data>
+  <data name="StorageLockedTitle" xml:space="preserve"><value>Storage is not unlocked</value></data>
+  <data name="StorageUsed" xml:space="preserve"><value>{0} of {1} slots used</value></data>
+  <data name="Store" xml:space="preserve"><value>Store</value></data>
+  <data name="StoreText" xml:space="preserve"><value>It stays yours. You can place it again at any time.</value></data>
+  <data name="StoreTitle" xml:space="preserve"><value>Store {0}?</value></data>
+  <data name="StyleApplied" xml:space="preserve"><value>{0} is now your current style</value></data>
+  <data name="StyleBuilt" xml:space="preserve"><value>{0} is built!</value></data>
+  <data name="StylesOwned" xml:space="preserve"><value>{0} of {1} styles owned</value></data>
+  <data name="System" xml:space="preserve"><value>System</value></data>
+  <data name="SystemLanguage" xml:space="preserve"><value>System language</value></data>
+  <data name="SystemLanguageText" xml:space="preserve"><value>English when your language is not available</value></data>
+  <data name="TapToFocus" xml:space="preserve"><value>Tap to focus</value></data>
+  <data name="TapToMerge" xml:space="preserve"><value>Tap to merge</value></data>
+  <data name="TapToMergeText" xml:space="preserve"><value>Tap one item, then another, instead of dragging.</value></data>
+  <data name="Technical" xml:space="preserve"><value>Technical information</value></data>
+  <data name="ThemeApplied" xml:space="preserve"><value>{0} applied</value></data>
+  <data name="Themes" xml:space="preserve"><value>Themes</value></data>
+  <data name="Tier" xml:space="preserve"><value>Tier {0}</value></data>
+  <data name="TierNumbers" xml:space="preserve"><value>Item tier numbers</value></data>
+  <data name="TierNumbersText" xml:space="preserve"><value>Show a number on every item.</value></data>
+  <data name="TierOnBoard" xml:space="preserve"><value>Tier {0} · {1} on board</value></data>
+  <data name="ToastChallenge" xml:space="preserve"><value>Challenge complete: {0}</value></data>
+  <data name="ToastDiscovered" xml:space="preserve"><value>New discovery: {0}</value></data>
+  <data name="ToastOrder" xml:space="preserve"><value>Order complete · +{0} lifetime points</value></data>
+  <data name="TryAgain" xml:space="preserve"><value>Try again</value></data>
+  <data name="TutorialBuildNote" xml:space="preserve"><value>Construction projects unlock generators and new parts of the world.</value></data>
+  <data name="TutorialBuildText" xml:space="preserve"><value>Choose a style and deliver required items.</value></data>
+  <data name="TutorialBuildTitle" xml:space="preserve"><value>Build your world</value></data>
+  <data name="TutorialGenerateText" xml:space="preserve"><value>It creates a new item in an empty cell. You can generate as often as you like.</value></data>
+  <data name="TutorialGenerateTitle" xml:space="preserve"><value>Tap the {0}</value></data>
+  <data name="TutorialMergeDrag" xml:space="preserve"><value>Drag one onto the other to make something new.</value></data>
+  <data name="TutorialMergeTap" xml:space="preserve"><value>Tap one item, then the other, to make something new.</value></data>
+  <data name="TutorialMergeTitle" xml:space="preserve"><value>Merge two matching items</value></data>
+  <data name="TutorialTips" xml:space="preserve"><value>Tutorial tips</value></data>
+  <data name="TutorialTipsText" xml:space="preserve"><value>Show contextual instructions.</value></data>
+  <data name="Unavailable" xml:space="preserve"><value>Unavailable</value></data>
+  <data name="Undiscovered" xml:space="preserve"><value>Undiscovered</value></data>
+  <data name="UnknownZone" xml:space="preserve"><value>Unknown zone</value></data>
+  <data name="Unlimited" xml:space="preserve"><value>Unlimited</value></data>
+  <data name="UnlimitedGenerator" xml:space="preserve"><value>Unlimited generator</value></data>
+  <data name="UnlimitedGeneratorText" xml:space="preserve"><value>Tap to generate one item into a free cell.</value></data>
+  <data name="Update" xml:space="preserve"><value>Update</value></data>
+  <data name="UpdateAvailable" xml:space="preserve"><value>Update {0} · {1}</value></data>
+  <data name="UseStyle" xml:space="preserve"><value>Use this style</value></data>
+  <data name="Version" xml:space="preserve"><value>Version {0} ({1})</value></data>
+  <data name="ViewProjects" xml:space="preserve"><value>View Projects</value></data>
+  <data name="ViewRequirements" xml:space="preserve"><value>View requirements</value></data>
+  <data name="World" xml:space="preserve"><value>World</value></data>
+  <data name="WorldComplete" xml:space="preserve"><value>Everything is built. Enjoy your world!</value></data>
+  <data name="WorldHintDesktop" xml:space="preserve"><value>Drag to pan · Scroll to zoom</value></data>
+  <data name="WorldHintTouch" xml:space="preserve"><value>Drag to pan · Pinch to zoom</value></data>
+  <data name="Zone" xml:space="preserve"><value>Zone</value></data>
+  <data name="ZoneCompleteHeading" xml:space="preserve"><value>{0} is complete!</value></data>
+  <data name="ZoneCompleteText" xml:space="preserve"><value>You can keep playing, renovate, decorate and finish the challenges for as long as you like.</value></data>
+  <data name="ZoneCompleteTitle" xml:space="preserve"><value>Zone complete!</value></data>
+  <data name="ZoneInUseText" xml:space="preserve"><value>This zone is open right now. Play another zone first, then remove it.</value></data>
+  <data name="ZoneInUseTitle" xml:space="preserve"><value>Zone in use</value></data>
+  <data name="ZoneLockedText" xml:space="preserve"><value>Complete {0} to unlock.</value></data>
+  <data name="ZoneMissingText" xml:space="preserve"><value>The files of this zone are not on this device. Your progress is safe. Download the zone again to continue.</value></data>
+  <data name="ZoneMissingTitle" xml:space="preserve"><value>Zone not downloaded</value></data>
+  <data name="ZoneOlderText" xml:space="preserve"><value>Your progress was made with a newer version of this zone or app. Update to continue. Nothing was changed.</value></data>
+  <data name="ZoneOlderTitle" xml:space="preserve"><value>Update needed</value></data>
+  <data name="ZoneOpenFailedText" xml:space="preserve"><value>The files of this zone could not be read. Your progress was not changed.</value></data>
+  <data name="ZoneOpenFailedTitle" xml:space="preserve"><value>Zone could not be opened</value></data>
+  <data name="ZoneThemes" xml:space="preserve"><value>Zone themes</value></data>
+  <data name="ZoneUnavailable" xml:space="preserve"><value>No zone could be opened.</value></data>
+  <data name="Zones" xml:space="preserve"><value>Zones</value></data>
+</root>

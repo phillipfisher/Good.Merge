@@ -331,6 +331,8 @@ public sealed class WorldScene(ZoneContent zone)
             .. Sites(state).Select(p => (new WorldHit(WorldHitKind.Site, p.Id), OnScreen(Center(zone.SlotsById[p.SlotId].Rect))))];
     }
 
+    public Footprint FootprintOf(string decorationId) => zone.DecorationsById[decorationId].Footprint!;
+
     public SKPoint Center(CellRect rect)
     {
         ArgumentNullException.ThrowIfNull(rect);
@@ -347,7 +349,7 @@ public sealed class WorldScene(ZoneContent zone)
 
     private CellRect FootprintAt(string decorationId, int x, int y)
     {
-        var f = zone.DecorationsById[decorationId].Footprint!;
+        var f = FootprintOf(decorationId);
         return new CellRect(x, y, f.Width, f.Height);
     }
 

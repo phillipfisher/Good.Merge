@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+	<!-- Backups are explicit user files; OS cloud backup of app data is disabled so that saves leave the device only when the player exports them. -->
+	<application android:allowBackup="false" android:fullBackupContent="false" android:dataExtractionRules="@xml/data_extraction_rules" android:icon="@mipmap/appicon" android:roundIcon="@mipmap/appicon_round" android:supportsRtl="true" android:label="Good Merge"></application>
+	<!-- Optional zone and theme downloads from the public GitHub content repository (no accounts, no analytics). -->
+	<uses-permission android:name="android.permission.INTERNET" />
+	<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+	<!-- Gameplay haptics. -->
+	<uses-permission android:name="android.permission.VIBRATE" />
+</manifest>

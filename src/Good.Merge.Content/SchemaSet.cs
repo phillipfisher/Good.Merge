@@ -218,9 +218,7 @@ public static class SchemaSet
             return cached;
         }
 
-        // Resource names keep the separator of the machine that built them.
-        var assembly = Assembly.GetExecutingAssembly();
-        using var stream = assembly.GetManifestResourceStream(resource) ?? assembly.GetManifestResourceStream(Path.Combine(Path.GetDirectoryName(resource)!.Replace('/', '\\') + "\\", Path.GetFileName(resource)).Replace("schemas\\", "schemas/", StringComparison.Ordinal));
+        using var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream(resource);
         if (stream is null)
         {
             return null;

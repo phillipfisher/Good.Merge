@@ -6,12 +6,15 @@ return Run(args);
 
 static int Run(string[] args)
 {
-    if (args is not [("validate" or "pack" or "simulate") and var command, var path, ..])
+    if (args is not [("validate" or "pack" or "simulate" or "testsave") and var command, var path, ..])
     {
         Console.Error.WriteLine("""
             goodmerge validate <package or folder>
             goodmerge pack <folder> <output file>     checks the folder, then writes a reproducible archive
             goodmerge simulate <zone> [runs]          plays the zone automatically (default: 200 runs)
+            goodmerge testsave <zone> <output file> <actions>
+                                                      writes a save after that many automatic actions, for testing; once the
+                                                      zone is complete it also builds and places every decoration
             """);
         return 2;
     }
@@ -37,6 +40,8 @@ static int Run(string[] args)
                 return 0;
             case "simulate":
                 return Simulate(ZonePackage.Load(source, verifyFiles: false), args.Length > 2 ? int.Parse(args[2], System.Globalization.CultureInfo.InvariantCulture) : 200);
+            case "testsave" when args.Length == 4:
+                return TestSave(ZonePackage.Load(source), args[2], int.Parse(args[3], System.Globalization.CultureInfo.InvariantCulture));
             default:
                 return Run([]);
         }
@@ -96,4 +101,39 @@ static int Simulate(ZoneContent zone, int runs)
         var values = done.Select(value).Order().ToList();
         Console.WriteLine($"  {name}: median {values[values.Count / 2]}, range {values[0]}-{values[^1]}");
     }
+}
+
+static int TestSave(ZoneContent zone, string output, int actions)
+{
+    var engine = new ZoneEngine(zone, new SeededRandomSource(actions));
+    var player = new AutoPlayer(engine);
+    var report = player.CompleteZone(engine.CreateInitialState(), actions);
+    var state = report.State;
+    foreach (var decoration in zone.Decorations.Where(d => d.IsMovable && report.Completed))
+    {
+        state = player.Gather(state, decoration.Requirements);
+        if (engine.BuildDecoration(state, decoration.Id) is not { Success: true } built)
+        {
+            continue;
+        }
+
+        state = built.State;
+        var id = built.Events.OfType<DecorationBuilt>().First().InstanceId;
+        for (var cell = 0; cell < zone.Layout.Width * zone.Layout.Height; cell++)
+        {
+            // Spread over the free areas instead of filling one corner.
+            var at = (cell * 7) % (zone.Layout.Width * zone.Layout.Height);
+            if (engine.Place(state, id, at % zone.Layout.Width, at / zone.Layout.Width, false) is { Success: true } placed)
+            {
+                state = placed.State;
+                break;
+            }
+        }
+    }
+
+    using var target = new MemoryStream();
+    SavePackage.Write(target, new SaveContent(zone.ZoneId, zone.Manifest.ContentVersion, DateTimeOffset.UtcNow, state));
+    AtomicFile.Write(output, target.ToArray());
+    Console.WriteLine($"{output}: {engine.CompletedMainProjects(state)} of {zone.Zone.CompletionProjectIds.Count} projects, {state.World.Placed.Count} placed decorations.");
+    return 0;
 }

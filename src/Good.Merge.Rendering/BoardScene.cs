@@ -4,7 +4,10 @@ using SkiaSharp;
 
 namespace Good.Merge.Rendering;
 
-/// <summary>Where every cell of a board of any size goes. Cells are always square and the whole board is always visible.</summary>
+/// <summary>
+/// Where every cell of a board of any size goes. Cells are always square and the whole board is always visible. The board
+/// starts at the top, so it stays in place when a notice below it appears or goes away.
+/// </summary>
 public readonly record struct BoardLayout(float X, float Y, float Cell, float Gap, float Padding, int Columns, int Rows)
 {
     public SKRect Bounds => SKRect.Create(X, Y, (Padding * 2) + (Columns * Cell) + ((Columns - 1) * Gap), (Padding * 2) + (Rows * Cell) + ((Rows - 1) * Gap));
@@ -17,7 +20,7 @@ public readonly record struct BoardLayout(float X, float Y, float Cell, float Ga
         var gap = Math.Clamp(unit * 0.08, 2, 8);
         var cell = Math.Max(1, Math.Floor(Math.Min((width - (2 * padding) - ((columns - 1) * gap)) / columns, (height - (2 * padding) - ((rows - 1) * gap)) / rows)));
         var size = new BoardLayout(0, 0, (float)cell, (float)gap, (float)padding, columns, rows).Bounds;
-        return new BoardLayout((float)((width - size.Width) / 2), (float)((height - size.Height) / 2), (float)cell, (float)gap, (float)padding, columns, rows);
+        return new BoardLayout((float)((width - size.Width) / 2), 0, (float)cell, (float)gap, (float)padding, columns, rows);
     }
 
     public SKRect CellRect(int x, int y) => SKRect.Create(X + Padding + (x * (Cell + Gap)), Y + Padding + (y * (Cell + Gap)), Cell, Cell);

@@ -31,7 +31,7 @@ Read this first when continuing the work. The plan is in [IMPLEMENTATION-PLAN](I
 ## Not verified
 
 - **How Windows looks.** The computer was locked, so there are no pictures, only the control tree. Mouse, wheel and keyboard were not tried by hand.
-- **iOS** 1.0.0 (2.1) was signed and accepted by App Store Connect on 24 December 2026. Nobody has run it on a device yet.
+- **iOS**: the owner opened 1.0.0 (2.1) from TestFlight on an iPhone; About and Save Data & Backups displayed correctly. 1.0.0 (3.1) with player backups was accepted by App Store Connect on 24 December 2026. Backups on iOS and a full playthrough on a device are open.
 - **Real devices**, sound and haptics.
 - **Good Family** with several players, PINs and time limits.
 - Once, during automated clicking on Windows, the app went back to the player picker without a reason. 36 more steps did not repeat it. Progress is saved on every switch.

@@ -30,13 +30,14 @@ Read this first when continuing the work. The plan is in [IMPLEMENTATION-PLAN](I
 ## Not verified
 
 - **How Windows looks.** The computer was locked, so there are no pictures, only the control tree. Mouse, wheel and keyboard were not tried by hand.
-- **iOS** was compiled, never run.
+- **iOS** 1.0.0 (2.1) was signed and accepted by App Store Connect on 24 December 2026. Nobody has run it on a device yet.
 - **Real devices**, sound and haptics.
 - **Good Family** with several players, PINs and time limits.
 - Once, during automated clicking on Windows, the app went back to the player picker without a reason. 36 more steps did not repeat it. Progress is saved on every switch.
 
 ## Decisions worth knowing
 
+- The owner approved the app icon on 24 December 2026.
 - Decorating: tap a decoration in the drawer, then drag or tap its preview in the world, and confirm. Dragging directly out of the drawer is not supported, because the drawer scrolls.
 - Flip is hidden and the app brings its own catalog pictures, because the published Garden and Christmas use format version 1.
 - On phones shorter than 740 units a tutorial tip takes the place of the item panel, so that the board stays usable.

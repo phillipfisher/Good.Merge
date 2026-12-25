@@ -12,7 +12,7 @@ The builds in this repository are for testing. Nothing has been published. Befor
 ## Signing and stores
 
 - [ ] Android: sign with the key shared by all Good Games. With another key, Good Family cannot share its players.
-- [ ] iOS: create the app `com.phillipfisher.goodmerge`, with the App Group `group.com.phillipfisher.goodgames` in its provisioning profile.
+- [ ] iOS: run the **iOS TestFlight** action, see [BUILD](BUILD.md#testflight). A public release is a separate step in App Store Connect.
 - [ ] Windows: ship unpackaged. An MSIX package cannot see the shared players.
 - [ ] macOS: see [BUILD](BUILD.md).
 - [ ] Add the store links, then the "Rate" row that the About mockup shows.

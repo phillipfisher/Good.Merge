@@ -36,7 +36,7 @@ public sealed partial class PlayPage
         foreach (var project in open)
         {
             var active = State.ActiveConstruction?.ProjectId == project.Id ? State.ActiveConstruction.DecorationId : null;
-            var ready = project.Decorations.Any(d => CanDeliver(d));
+            var ready = active is null ? project.Decorations.Any(CanDeliver) : CanDeliver(active);
             var shown = Zone.DecorationsById[active ?? project.Decorations[0]];
             column.Add(Ui.Card(Ui.Column(
                 10,

@@ -13,7 +13,8 @@ static int Run(string[] args)
             goodmerge pack <folder> <output file>     checks the folder, then writes a reproducible archive
             goodmerge simulate <zone> [runs]          plays the zone automatically (default: 200 runs)
             goodmerge testsave <zone> <output file> <actions>
-                                                      writes a save after that many automatic actions, for testing; once the
+                                                      writes a save after that many automatic actions, with the next
+                                                      project ready to deliver, for testing; once the
                                                       zone is complete it also builds and places every decoration
             """);
         return 2;
@@ -109,6 +110,13 @@ static int TestSave(ZoneContent zone, string output, int actions)
     var player = new AutoPlayer(engine);
     var report = player.CompleteZone(engine.CreateInitialState(), actions);
     var state = report.State;
+    if (engine.NextProject(state) is { } next)
+    {
+        // Leave the next project ready, so that its completion can be tried by hand.
+        var style = state.ActiveConstruction?.DecorationId ?? next.Decorations[0];
+        state = player.Gather(state, [.. zone.DecorationsById[style].Requirements.Select(r => r with { Quantity = r.Quantity - state.Delivered(style, r.Key) }).Where(r => r.Quantity > 0)]);
+    }
+
     foreach (var decoration in zone.Decorations.Where(d => d.IsMovable && report.Completed))
     {
         state = player.Gather(state, decoration.Requirements);

@@ -95,6 +95,12 @@ public sealed class WorldCamera
     /// <summary>Moves just far enough that a world point is comfortably visible.</summary>
     public void Reveal(SKPoint world, double margin = 60)
     {
+        if (_width <= 0)
+        {
+            // Not shown yet. The first view shows the whole world, so the point will be visible.
+            return;
+        }
+
         var (sx, sy) = ToScreen(world.X, world.Y);
         var dx = Math.Clamp(sx, Math.Min(margin, _width / 2), Math.Max(_width - margin, _width / 2)) - sx;
         var dy = Math.Clamp(sy, Math.Min(margin, _height / 2), Math.Max(_height - margin, _height / 2)) - sy;
@@ -149,6 +155,8 @@ public sealed class WorldScene(ZoneContent zone)
 {
     private const double AppearTime = 0.5;
     private readonly Dictionary<string, double> _appearing = [];
+    private SKImage? _sky;
+    private (int Width, int Height, ScenePalette Palette) _skyKey;
     private readonly IsoProjection _projection = new(zone.Layout.TileWidth, zone.Layout.TileHeight);
 
     public AssetImages? Images { get; set; }
@@ -415,11 +423,37 @@ public sealed class WorldScene(ZoneContent zone)
         }
 
         using var paint = new SKPaint { IsAntialias = true, Color = SKColors.White.WithAlpha((byte)(opacity * 255)) };
-        canvas.DrawImage(image, rect, Draw.Smooth, paint);
+        canvas.DrawImage(image, rect, Draw.Sampling(canvas, image, rect), paint);
         canvas.Restore();
     }
 
+    /// <summary>The sky never moves, so its gradient is computed once per size and colors.</summary>
     private void DrawSky(SKCanvas canvas, float width, float height)
+    {
+        var scale = canvas.TotalMatrix.ScaleX;
+        var key = ((int)Math.Ceiling(width * scale), (int)Math.Ceiling(height * scale), Palette);
+        if (key.Item1 <= 0 || key.Item2 <= 0)
+        {
+            return;
+        }
+
+        if (_sky is null || _skyKey != key)
+        {
+            using var surface = SKSurface.Create(new SKImageInfo(key.Item1, key.Item2, SKImageInfo.PlatformColorType, SKAlphaType.Opaque));
+            surface.Canvas.Scale(scale);
+            PaintSky(surface.Canvas, width, height);
+            _sky?.Dispose();
+            _sky = surface.Snapshot();
+            _skyKey = key;
+        }
+
+        canvas.Save();
+        canvas.Scale(1 / scale);
+        canvas.DrawImage(_sky, 0, 0, new SKSamplingOptions(SKFilterMode.Nearest));
+        canvas.Restore();
+    }
+
+    private void PaintSky(SKCanvas canvas, float width, float height)
     {
         using var glow = SKShader.CreateRadialGradient(new SKPoint(width / 2, height * 0.45f), Math.Max(width, height) * 0.6f, [Palette.WorldGlow, Palette.World], [0, 1], SKShaderTileMode.Clamp);
         using var paint = new SKPaint { Shader = glow };

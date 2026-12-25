@@ -85,6 +85,8 @@ public abstract class AppPage : ContentPage
 
         AutomationProperties.SetIsInAccessibleTree(scrim, false);
         var view = sheet.CreateView();
+        // Without a gesture of its own, a tap on an empty part of the sheet would reach the backdrop and close it.
+        view.GestureRecognizers.Add(new TapGestureRecognizer());
         var layer = new Grid { SafeAreaEdges = SafeAreaEdges.None, Children = { scrim, Safe(view) } };
         foreach (var below in _overlay.Children.OfType<Grid>())
         {

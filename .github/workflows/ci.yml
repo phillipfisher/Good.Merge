@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  tests:
+    name: Tests (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      # Project by project, because the solution also restores the app, which needs the MAUI workloads.
+      - run: for project in tests/*/; do dotnet test --project "$project"; done
+      - run: python eng/strings.py check
+
+  android:
+    name: Android release build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+        with:
+          workloads: maui-android
+      # Signed with a debug key. Store builds need the key shared by all Good Games.
+      - run: dotnet publish src/Good.Merge.App -c Release -f net11.0-android
+
+  windows:
+    name: Windows build
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+        with:
+          workloads: maui
+      - run: dotnet build src/Good.Merge.App -c Release -f net11.0-windows10.0.19041.0
+
+  ios:
+    name: iOS simulator build
+    runs-on: xcode-27
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+        with:
+          workloads: maui-ios maui-android
+      - run: dotnet build src/Good.Merge.App -c Debug -f net11.0-ios -p:RuntimeIdentifier=iossimulator-arm64

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<!-- Good Pixel collects no data and does not track. Required-reason APIs below are used by .NET/MAUI and local storage. -->
+<!-- Good Merge collects no data and does not track. Required-reason APIs below are used by .NET/MAUI and local storage. -->
 <plist version="1.0">
 <dict>
     <key>NSPrivacyTracking</key>
@@ -11,6 +11,14 @@
     <array/>
     <key>NSPrivacyAccessedAPITypes</key>
     <array>
+        <dict>
+            <key>NSPrivacyAccessedAPIType</key>
+            <string>NSPrivacyAccessedAPICategoryUserDefaults</string>
+            <key>NSPrivacyAccessedAPITypeReasons</key>
+            <array>
+                <string>CA92.1</string>
+            </array>
+        </dict>
         <dict>
             <key>NSPrivacyAccessedAPIType</key>
             <string>NSPrivacyAccessedAPICategoryFileTimestamp</string>

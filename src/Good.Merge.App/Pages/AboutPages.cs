@@ -14,7 +14,7 @@ public sealed class AboutPage : SettingsSubPage
 
     protected override View Rows()
     {
-        var logo = new Image { Source = "splash.png", WidthRequest = 84, HeightRequest = 84, HorizontalOptions = LayoutOptions.Center };
+        var logo = new Image { Source = "logo.png", WidthRequest = 84, HeightRequest = 84, HorizontalOptions = LayoutOptions.Center };
         AutomationProperties.SetIsInAccessibleTree(logo, false);
         return Ui.Column(
             14,

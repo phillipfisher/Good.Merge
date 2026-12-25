@@ -4,6 +4,7 @@
     <TargetFrameworks>net11.0-android</TargetFrameworks>
     <TargetFrameworks Condition="!$([MSBuild]::IsOSPlatform('linux'))">$(TargetFrameworks);net11.0-ios</TargetFrameworks>
     <TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net11.0-windows10.0.19041.0</TargetFrameworks>
+    <!-- macOS (net11.0-maccatalyst) waits for Good.Frame and Good.Family.Client packages that support it; see docs/BUILD.md. -->
     <OutputType>Exe</OutputType>
     <RootNamespace>Good.Merge.App</RootNamespace>
     <UseMaui>true</UseMaui>
@@ -37,6 +38,7 @@
   <ItemGroup>
     <MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" ForegroundScale="0.62" Color="#0B0F4A" />
     <MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#FAF5E9" BaseSize="160,160" />
+    <MauiImage Include="Resources\Images\*" BaseSize="96,96" />
     <MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
     <MauiAsset Include="..\..\THIRD-PARTY-NOTICES.md" LogicalName="notices.md" />
     <MauiAsset Include="..\..\PRIVACY.md" LogicalName="privacy.md" />

@@ -57,6 +57,18 @@ public sealed class SceneTests
     }
 
     [Fact]
+    public void Revealing_a_place_before_the_first_layout_still_shows_the_whole_world()
+    {
+        var camera = new WorldCamera();
+        camera.Reveal(new SKPoint(900, 400));
+        camera.SetView(new SKRect(0, 0, 2000, 1000), 400, 400);
+
+        Assert.True(camera.IsFitted);
+        Assert.Equal(0.2, camera.Zoom, 3);
+        Assert.Equal(1000, camera.X, 3);
+    }
+
+    [Fact]
     public void The_camera_stays_inside_the_world_and_zooms_around_the_finger()
     {
         var world = new SKRect(-1280, -200, 1280, 1360);

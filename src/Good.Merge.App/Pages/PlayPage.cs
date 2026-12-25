@@ -72,7 +72,7 @@ public sealed partial class PlayPage : AppPage
     private bool ShowsWorld => ShowsBoth || !ShowsBoard;
 
     /// <summary>Upright phones without room for a tip and the item panel. The board comes first there.</summary>
-    private bool IsSmall => _shape == ScreenShape.Portrait && Height < 740;
+    private bool IsSmall => _shape == ScreenShape.Portrait && Height is > 0 and < 740;
 
     private bool IsTiny => IsSmall && Height < 640;
 

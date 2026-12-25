@@ -15,6 +15,7 @@
     <ApplicationId>com.phillipfisher.goodmerge</ApplicationId>
     <ApplicationDisplayVersion>1.0.0</ApplicationDisplayVersion>
     <ApplicationVersion>1</ApplicationVersion>
+    <Version>$(ApplicationDisplayVersion)</Version>
 
     <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>
     <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">26.0</SupportedOSPlatformVersion>
@@ -52,6 +53,12 @@
       <StronglyTypedFileName>$(IntermediateOutputPath)AppResources.Designer.cs</StronglyTypedFileName>
       <PublicClass>false</PublicClass>
     </EmbeddedResource>
+  </ItemGroup>
+
+  <!-- Windows has no build number for unpackaged apps, so the app reads both values from here. -->
+  <ItemGroup>
+    <AssemblyMetadata Include="DisplayVersion" Value="$(ApplicationDisplayVersion)" />
+    <AssemblyMetadata Include="BuildNumber" Value="$(ApplicationVersion)" />
   </ItemGroup>
 
   <ItemGroup>

@@ -18,7 +18,7 @@ public sealed class AboutPage : SettingsSubPage
         AutomationProperties.SetIsInAccessibleTree(logo, false);
         return Ui.Column(
             14,
-            Ui.Card(Ui.Column(6, logo, Ui.Heading("Good Merge", 24, TextAlignment.Center), Ui.Text(string.Format(S.Culture, S.Version, AppInfo.Current.VersionString, AppInfo.Current.BuildString), 14, secondary: true, align: TextAlignment.Center), Ui.Text(S.Slogan, 14, bold: true, align: TextAlignment.Center))),
+            Ui.Card(Ui.Column(6, logo, Ui.Heading("Good Merge", 24, TextAlignment.Center), Ui.Text(string.Format(S.Culture, S.Version, AppVersion.Display, AppVersion.Build), 14, secondary: true, align: TextAlignment.Center), Ui.Text(S.Slogan, 14, bold: true, align: TextAlignment.Center))),
             Ui.Rows(
                 Ui.Row(null, S.GoodGames, S.GoodGamesText, () => OpenAsync("https://github.com/phillipfisher/Good.Games")),
                 Ui.Row(null, S.GoodFamily, S.GoodFamilyText, () => OpenAsync("https://github.com/phillipfisher/Good.Family")),
@@ -122,8 +122,8 @@ public sealed class TechnicalPage : SettingsSubPage
     /// <summary>Versions only. Nothing about players, files or the device's owner.</summary>
     private static List<(string Name, string Value)> Facts() =>
     [
-        (S.AppVersion, AppInfo.Current.VersionString),
-        (S.BuildNumber, AppInfo.Current.BuildString),
+        (S.AppVersion, AppVersion.Display),
+        (S.BuildNumber, AppVersion.Build),
         (S.EngineVersion, EngineInfo.Version),
         (S.FrameVersion, typeof(GoodFrameShell).Assembly.GetName().Version?.ToString(3) ?? "?"),
         (S.PlatformName, $"{DeviceInfo.Current.Platform} {DeviceInfo.Current.VersionString}"),

@@ -33,6 +33,7 @@ public sealed partial class PlayPage : AppPage
     private View? _worldPane;
     private ScreenShape _shape = ScreenShape.Portrait;
     private (ScreenShape, bool, bool) _fit;
+    private IDispatcherTimer? _readerWatch;
     private PlayView _view;
     private SplitPreference _split;
     private string? _selected;
@@ -232,6 +233,7 @@ public sealed partial class PlayPage : AppPage
         ApplySettings();
         base.OnAppearing();
         UpdateAll();
+        WatchScreenReader();
         _session.Changed += OnChanged;
         _session.SaveProblemChanged += OnSaveProblem;
         Host.Leaving += SaveView;
@@ -248,9 +250,28 @@ public sealed partial class PlayPage : AppPage
         _ = PreloadAsync();
     }
 
+    /// <summary>A screen reader can start at any moment, and the platforms announce that in different ways or not at all.</summary>
+    private void WatchScreenReader()
+    {
+        _readerWatch?.Stop();
+        var active = PlatformAccess.NeedsButtons;
+        _readerWatch = Dispatcher.CreateTimer();
+        _readerWatch.Interval = TimeSpan.FromSeconds(2);
+        _readerWatch.Tick += (_, _) =>
+        {
+            if (PlatformAccess.NeedsButtons != active)
+            {
+                active = !active;
+                UpdateAll();
+            }
+        };
+        _readerWatch.Start();
+    }
+
     protected override void OnDisappearing()
     {
         base.OnDisappearing();
+        _readerWatch?.Stop();
         _boardCanvas?.CancelDrag();
         _session.Changed -= OnChanged;
         _session.SaveProblemChanged -= OnSaveProblem;

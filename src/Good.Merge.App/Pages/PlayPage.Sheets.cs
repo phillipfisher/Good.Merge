@@ -333,7 +333,7 @@ public sealed partial class PlayPage
             _ =>
             {
                 var style = Zone.DecorationsById[State.World.FixedSlots[project.SlotId]];
-                return Ui.Column(12, new ArtView(style.AssetId, 170), Ui.Heading(Name(style), 21, TextAlignment.Center), Center(Ui.Chip(S.StatusCurrent)),
+                return Ui.Column(12, new ArtView(style.AssetId, 170), Center(Ui.Chip(S.StatusCurrent)),
                     Ui.Text(string.Format(S.Culture, S.StylesOwned, project.Decorations.Count(State.OwnedPermanentStyles.Contains), project.Decorations.Count), secondary: true, align: TextAlignment.Center));
             },
             s => Ui.Split(Ui.Outline(S.Close, () => s.CloseAsync()), project.RenovationAllowed ? Ui.Primary(S.Renovate, () => ShowStylesAsync(project)) : null))
@@ -696,7 +696,7 @@ public sealed partial class PlayPage
     private Border? TutorialCard()
     {
         var step = Host.Player.View.Current.Tutorial;
-        if (!Host.Settings.TutorialTips || step == TutorialStep.Done)
+        if (!Host.Settings.TutorialTips || step == TutorialStep.Done || (step == TutorialStep.Deliver && Engine.NextProject(State) is null))
         {
             return null;
         }
@@ -707,7 +707,7 @@ public sealed partial class PlayPage
             TutorialStep.Merge => (S.TutorialMergeTitle, TapToMerge ? S.TutorialMergeTap : S.TutorialMergeDrag, S.Next, (Func<Task>)NextStepAsync),
             _ => (S.TutorialBuildTitle, S.TutorialBuildText, S.ChooseStyle, (Func<Task>)TutorialStyleAsync),
         };
-        return Ui.Card(Ui.Column(8, Ui.Heading(title, 16), Ui.Text(text, 14, secondary: true), Ui.Split(Ui.Outline(S.SkipTutorial, () => SetTutorialAsync(TutorialStep.Done)), Ui.Primary(action, run))), 12)
+        return Ui.Card(Ui.Column(IsTiny ? 4 : 8, Ui.Heading(title, 16), IsTiny ? null : Ui.Text(text, 14, secondary: true), Ui.Split(Ui.Outline(S.SkipTutorial, () => SetTutorialAsync(TutorialStep.Done)), Ui.Primary(action, run))), 12)
             .Themed(BackgroundColorProperty, Theme.Gold).Themed(Microsoft.Maui.Controls.Border.StrokeProperty, Theme.GoldEdge);
 
         string FirstGenerator() => State.Board.Placements.FirstOrDefault(p => p.IsGenerator) is { } g ? Name(Zone.GeneratorsById[g.GeneratorId!]) : S.GeneratorUnlimited;

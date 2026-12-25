@@ -92,7 +92,7 @@ public sealed class AudioPage : SettingsSubPage
     private static Border Volume(string title, double value, Action<double> changed, Action? released)
     {
         var percent = Ui.Text(value.ToString("P0", CultureInfo.CurrentCulture), 14, bold: true);
-        var slider = new Slider(0, 1, value).Themed(Slider.MinimumTrackColorProperty, Theme.Bar).Themed(Slider.MaximumTrackColorProperty, Theme.Track).Themed(Slider.ThumbColorProperty, Theme.Accent);
+        var slider = new Slider(0, 1, value).Themed(Slider.MinimumTrackColorProperty, Theme.Bar).Themed(Slider.MaximumTrackColorProperty, Theme.TrackOff).Themed(Slider.ThumbColorProperty, Theme.Accent);
         SemanticProperties.SetDescription(slider, title);
         slider.ValueChanged += (_, e) => percent.Text = e.NewValue.ToString("P0", CultureInfo.CurrentCulture);
         void Commit()

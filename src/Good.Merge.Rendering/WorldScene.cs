@@ -225,13 +225,14 @@ public sealed class WorldScene(ZoneContent zone)
             DrawAreas(canvas);
         }
 
-        if (Ghost is { } ghost)
+        // The preview comes last, so that a building in front never hides what the player is placing.
+        foreach (var sprite in Sprites(state).OrderBy(s => s.IsGhost))
         {
-            DrawFootprint(canvas, RectOf(ghost), ghost.IsValid ? Palette.Good : Palette.Bad, filled: true);
-        }
+            if (sprite.IsGhost)
+            {
+                DrawFootprint(canvas, sprite.Footprint, Ghost!.IsValid ? Palette.Good : Palette.Bad, filled: true);
+            }
 
-        foreach (var sprite in Sprites(state))
-        {
             if (sprite.Id == Selected)
             {
                 DrawFootprint(canvas, sprite.Footprint, Palette.Selection, filled: false);

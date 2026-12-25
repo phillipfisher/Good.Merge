@@ -10,6 +10,10 @@ namespace Good.Merge.App.Pages;
 public abstract class LibraryPage : AppPage
 {
     private bool _explaining;
+    private volatile bool _updating;
+    private object? _shown;
+    private ContentView? _progress;
+    private int _percent;
 
     protected static string Size(long bytes) => bytes < 1024 * 1024 ? string.Format(S.Culture, S.SizeKb, bytes / 1024.0) : string.Format(S.Culture, S.SizeMb, bytes / 1048576.0);
 
@@ -28,6 +32,7 @@ public abstract class LibraryPage : AppPage
     protected override void OnAppearing()
     {
         base.OnAppearing();
+        _shown = Shown();
         Rebuild();
         Host.Downloads.Changed += OnDownloads;
     }
@@ -45,8 +50,10 @@ public abstract class LibraryPage : AppPage
     {
         if (Host.Downloads.Active is { } active && active.Id == entry.Id)
         {
-            var percent = active.Total == 0 ? 0 : (int)(active.Received * 100 / active.Total);
-            return Ui.Column(8, Ui.Progress(percent, 100, string.Format(S.Culture, S.Downloading, percent)), Ui.Outline(S.CancelDownload, () =>
+            _progress = new ContentView();
+            _percent = -1;
+            ShowProgress(active);
+            return Ui.Column(8, _progress, Ui.Outline(S.CancelDownload, () =>
             {
                 Host.Downloads.Cancel();
                 return Task.CompletedTask;
@@ -80,13 +87,49 @@ public abstract class LibraryPage : AppPage
         }
     }
 
-    private void OnDownloads(object? sender, EventArgs e) => MainThread.BeginInvokeOnMainThread(() =>
+    /// <summary>Everything about the library that changes the cards, as opposed to the progress of one download.</summary>
+    private static object Shown() => (Host.Downloads.Active?.Id, Host.Downloads.Catalog, Host.Downloads.IsStale, Host.Content.Installed);
+
+    private void ShowProgress(DownloadProgress active)
     {
-        if (IsVisiblePage)
+        var percent = active.Total == 0 ? 0 : (int)(active.Received * 100 / active.Total);
+        if (percent != _percent)
         {
-            Rebuild();
+            _percent = percent;
+            _progress!.Content = Ui.Progress(percent, 100, string.Format(S.Culture, S.Downloading, percent));
         }
-    });
+    }
+
+    /// <summary>Downloads report every piece they receive, far more often than the screen can or should follow.</summary>
+    private void OnDownloads(object? sender, EventArgs e)
+    {
+        if (_updating)
+        {
+            return;
+        }
+
+        _updating = true;
+        MainThread.BeginInvokeOnMainThread(async () =>
+        {
+            await Task.Delay(100);
+            _updating = false;
+            if (!IsVisiblePage)
+            {
+                return;
+            }
+
+            var shown = Shown();
+            if (!shown.Equals(_shown))
+            {
+                _shown = shown;
+                Rebuild();
+            }
+            else if (Host.Downloads.Active is { } active && _progress is not null)
+            {
+                ShowProgress(active);
+            }
+        });
+    }
 }
 
 /// <summary>Explore Zones.</summary>
@@ -171,6 +214,6 @@ public sealed class ZonesPage : LibraryPage
 
         column.Padding = 14;
         var version = zone.Entry?.ContentVersion ?? zone.Installed?.ContentVersion ?? string.Empty;
-        return Ui.Card(Ui.Column(0, new PictureView(zone.ZoneId, version, 170), column), 0);
+        return Ui.Card(Ui.Column(0, new PictureView(zone.ZoneId, version), column), 0);
     }
 }

@@ -32,6 +32,7 @@ public sealed partial class PlayPage : AppPage
     private View? _boardPane;
     private View? _worldPane;
     private ScreenShape _shape = ScreenShape.Portrait;
+    private (ScreenShape, bool, bool) _fit;
     private PlayView _view;
     private SplitPreference _split;
     private string? _selected;
@@ -69,6 +70,11 @@ public sealed partial class PlayPage : AppPage
     private bool ShowsBoard => !_decorating && (ShowsBoth || (_shape == ScreenShape.Wide ? _split == SplitPreference.MaximizeMerge : _view == PlayView.Merge));
 
     private bool ShowsWorld => ShowsBoth || !ShowsBoard;
+
+    /// <summary>Upright phones without room for a tip and the item panel. The board comes first there.</summary>
+    private bool IsSmall => _shape == ScreenShape.Portrait && Height < 740;
+
+    private bool IsTiny => IsSmall && Height < 640;
 
     /// <summary>Alternatives to dragging for players who cannot or do not want to drag.</summary>
     private static bool TapToMerge => Host.Settings.TapToMerge || PlatformAccess.NeedsButtons;
@@ -136,8 +142,8 @@ public sealed partial class PlayPage : AppPage
         _worldCanvas.CameraChanged += UpdateAccess;
         _worldCanvas.SizeChanged += (_, _) => Dispatcher.Dispatch(UpdateAccess);
 
-        var compact = Height is > 0 and < 700;
-        var gap = compact ? 6 : 10;
+        var compact = Height is > 0 and < 740;
+        var gap = IsTiny ? 5 : compact ? 6 : 10;
         var boardArea = new Grid { Children = { _boardCanvas, _boardAccess } };
         var worldArea = WorldArea();
         View content;
@@ -198,9 +204,11 @@ public sealed partial class PlayPage : AppPage
         }
 
         var shape = width >= 900 && height >= 600 ? ScreenShape.Wide : width > height ? ScreenShape.Side : ScreenShape.Portrait;
-        if (shape != _shape)
+        var fit = (shape, height < 640, height < 740);
+        if (fit != _fit)
         {
             // Leaving the split view keeps what the player last looked at.
+            _fit = fit;
             _shape = shape;
             Rebuild();
         }
@@ -380,7 +388,7 @@ public sealed partial class PlayPage : AppPage
         _board.Images = _world.Images = Host.Images;
         _boardPane?.IsVisible = ShowsBoard;
         _worldPane?.IsVisible = ShowsWorld;
-        _boardTools.IsVisible = _boardPanel.IsVisible = ShowsBoard;
+        _boardTools.IsVisible = ShowsBoard;
         _worldTools.IsVisible = ShowsWorld && !_decorating;
         UpdateHeader();
         UpdateTools();
@@ -465,22 +473,20 @@ public sealed partial class PlayPage : AppPage
 
         _board.Selected = _selected;
         _board.Hints = Host.Settings.MergeHints && _selected is not null ? [.. Engine.MergeTargets(State, _selected)] : [];
-        _boardNotice.Content = Notice();
+        var full = State.Board.FirstFree() is null;
+        var tip = full ? null : TutorialCard();
+        _boardNotice.Content = full ? FullNote() : tip;
         _boardNotice.IsVisible = ShowsBoard && _boardNotice.Content is not null;
+        _boardPanel.IsVisible = ShowsBoard && !(IsSmall && tip is not null);
         _boardPanel.Content = Panel();
         _boardCanvas?.InvalidateSurface();
         UpdateAccess();
     }
 
-    private View? Notice()
+    private Border FullNote()
     {
-        if (State.Board.FirstFree() is null)
-        {
-            var canStore = State.Storage.Free > 0;
-            return Ui.Note(Engine.HasMerge(State) ? canStore ? S.BoardFullMergeStore : S.BoardFullMerge : canStore ? S.BoardFullStore : S.BoardFullRecycle, gold: true);
-        }
-
-        return TutorialCard();
+        var canStore = State.Storage.Free > 0;
+        return Ui.Note(Engine.HasMerge(State) ? canStore ? S.BoardFullMergeStore : S.BoardFullMerge : canStore ? S.BoardFullStore : S.BoardFullRecycle, gold: true);
     }
 
     private Border Panel()
@@ -489,7 +495,7 @@ public sealed partial class PlayPage : AppPage
         {
             var empty = Ui.Column(2, Ui.Heading(S.NothingSelected), Ui.Text(TapToMerge ? S.NothingSelectedTap : S.NothingSelectedDrag, 13.5, secondary: true));
             empty.VerticalOptions = LayoutOptions.Center;
-            return new Border { StrokeThickness = 1, StrokeShape = new RoundRectangle { CornerRadius = 16 }, Padding = 14, MinimumHeightRequest = 118, Content = empty }
+            return new Border { StrokeThickness = 1, StrokeShape = new RoundRectangle { CornerRadius = 16 }, Padding = IsTiny ? 10 : 14, MinimumHeightRequest = IsTiny ? 88 : 118, Content = empty }
                 .Themed(BackgroundColorProperty, Theme.Surface).Themed(Border.StrokeProperty, Theme.Outline);
         }
 
@@ -513,6 +519,11 @@ public sealed partial class PlayPage : AppPage
                 Ui.Outline(S.Details, () => ShowDetailsAsync(item)),
                 Ui.Outline(S.Store, () => RunAsync((e, s) => e.Store(s, placement.InstanceId)), State.Storage.Free > 0),
                 Zone.Board.AllowRecycling ? Ui.Outline(S.Recycle, () => RecycleAsync(placement.InstanceId, item), item.Recyclable) : null);
+        }
+
+        if (IsTiny)
+        {
+            return Ui.Card(Ui.Column(4, Ui.Text($"{name} · {detail}", 13, bold: true), buttons), 8);
         }
 
         return Ui.Card(Ui.Column(8, Ui.Line(new ArtView(asset, 40), Ui.Column(0, Ui.Heading(name), Ui.Text(detail, 13.5, secondary: true))), buttons), 10);

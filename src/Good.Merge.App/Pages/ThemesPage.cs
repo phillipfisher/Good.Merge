@@ -80,7 +80,7 @@ public sealed class ThemesPage(string? zoneId = null) : LibraryPage
         }
 
         column.Padding = 14;
-        return Ui.Card(Ui.Column(0, new PictureView(id, version, 160), column), 0);
+        return Ui.Card(Ui.Column(0, new PictureView(id, version), column), 0);
     }
 }
 

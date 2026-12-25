@@ -44,9 +44,15 @@ public sealed class PictureView : SKCanvasView
 {
     private SKImage? _image;
 
-    public PictureView(string id, string version, double height)
+    /// <param name="height">A fixed height for small pictures. Without it the height follows the width.</param>
+    public PictureView(string id, string version, double? height = null)
     {
-        HeightRequest = height;
+        HeightRequest = height ?? 230;
+        if (height is null)
+        {
+            SizeChanged += (_, _) => HeightRequest = Math.Clamp(Math.Round(Width * 0.63), 120, 340);
+        }
+
         InputTransparent = true;
         AutomationProperties.SetIsInAccessibleTree(this, false);
         _ = LoadAsync(id, version);

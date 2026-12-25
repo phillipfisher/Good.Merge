@@ -40,6 +40,12 @@ public static class Theme
 
     public static (Color Light, Color Dark) Track { get; } = Pair("#E3E5DA", "#3A5042");
 
+    /// <summary>The empty part of switches and sliders, which has to stand out from the card behind it.</summary>
+    public static (Color Light, Color Dark) TrackOff { get; } = Pair("#A9B3A4", "#62796B");
+
+    /// <summary>Dark enough in both modes for the white thumb.</summary>
+    public static (Color Light, Color Dark) SwitchOn { get; } = Pair("#436B4D", "#4C8A5E");
+
     public static (Color Light, Color Dark) Bar { get; } = Pair("#72977B", "#91BC91");
 
     public static (Color Light, Color Dark) Gold { get; } = Pair("#FBEFCF", "#4E4226");

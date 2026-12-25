@@ -84,6 +84,7 @@ public sealed partial class PlayPage
         _worldPanel.Content = panel;
         _worldPanel.IsVisible = ShowsWorld && panel is not null;
         _worldHint?.Text = hint;
+        ((View?)_worldHint?.Parent)?.IsVisible = !(IsTiny && _decorating);
         _worldCanvas?.InvalidateSurface();
         UpdateAccess();
     }

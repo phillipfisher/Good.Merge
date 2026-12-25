@@ -181,7 +181,7 @@
   <data name="ImportNeedsApp" xml:space="preserve"><value>It was made with a newer version of Good Merge. Update the app first.</value></data>
   <data name="ImportNeedsNewerZone" xml:space="preserve"><value>It was made with a newer version of this zone. Update the zone first.</value></data>
   <data name="ImportNeedsZone" xml:space="preserve"><value>Download {0} first, then import the save again.</value></data>
-  <data name="ImportReplaces" xml:space="preserve"><value>Importing replaces this player's existing {0} progress.</value></data>
+  <data name="ImportReplaces" xml:space="preserve"><value>Importing replaces this player's existing progress in {0}.</value></data>
   <data name="ImportText" xml:space="preserve"><value>Restore a compatible zone save</value></data>
   <data name="ImportUnchanged" xml:space="preserve"><value>Your existing progress was not changed.</value></data>
   <data name="ImportUnreadable" xml:space="preserve"><value>The file could not be opened.</value></data>
@@ -342,7 +342,7 @@ Every player has their own progress. Parents manage players in Good Family.</val
   <data name="RenovationKeeps" xml:space="preserve"><value>Your current building stays until the new style is finished.</value></data>
   <data name="Replace" xml:space="preserve"><value>Replace progress</value></data>
   <data name="ReplaceText" xml:space="preserve"><value>The current progress of {0} in this zone will be replaced. This cannot be undone.</value></data>
-  <data name="ReplaceTitle" xml:space="preserve"><value>Replace {0} progress?</value></data>
+  <data name="ReplaceTitle" xml:space="preserve"><value>Replace progress in {0}?</value></data>
   <data name="ReplayTutorial" xml:space="preserve"><value>Replay tutorial</value></data>
   <data name="ReplayTutorialQuestion" xml:space="preserve"><value>The tips appear again while you play. Your progress stays as it is.</value></data>
   <data name="ReplayTutorialText" xml:space="preserve"><value>Practice using your current game.</value></data>

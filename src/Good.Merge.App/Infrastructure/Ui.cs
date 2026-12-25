@@ -208,9 +208,10 @@ public static class Ui
         {
             var index = i;
             var on = i == selected;
-            var label = Text(labels[i], 13.5, bold: true, align: TextAlignment.Center).Themed(Label.TextColorProperty, on ? Theme.Accent : Theme.Text);
+            // Five filters still fit one line on a phone.
+            var label = Text(labels[i], labels.Count > 4 ? 12 : 13.5, bold: true, align: TextAlignment.Center).Themed(Label.TextColorProperty, on ? Theme.Accent : Theme.Text);
             label.VerticalOptions = LayoutOptions.Center;
-            var box = new Border { StrokeThickness = 0, StrokeShape = new RoundRectangle { CornerRadius = 11 }, Padding = new Thickness(4, 6), MinimumHeightRequest = 42, Content = label, BackgroundColor = Colors.Transparent };
+            var box = new Border { StrokeThickness = 0, StrokeShape = new RoundRectangle { CornerRadius = 11 }, Padding = new Thickness(labels.Count > 4 ? 2 : 4, 6), MinimumHeightRequest = 42, Content = label, BackgroundColor = Colors.Transparent };
             if (on)
             {
                 box.Themed(VisualElement.BackgroundColorProperty, Theme.Surface);
@@ -264,7 +265,7 @@ public static class Ui
 
     public static View SwitchRow(string? icon, string title, string? subtitle, bool value, Action<bool> changed)
     {
-        var toggle = new Switch { IsToggled = value, VerticalOptions = LayoutOptions.Center, ThumbColor = Colors.White }.Themed(Switch.OnColorProperty, Theme.Primary);
+        var toggle = new Switch { IsToggled = value, VerticalOptions = LayoutOptions.Center, ThumbColor = Colors.White }.Themed(Switch.OnColorProperty, Theme.SwitchOn).Themed(Switch.OffColorProperty, Theme.TrackOff);
         SemanticProperties.SetDescription(toggle, title);
         SemanticProperties.SetHint(toggle, subtitle ?? string.Empty);
         toggle.Toggled += (_, e) => changed(e.Value);

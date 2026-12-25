@@ -197,6 +197,7 @@ public abstract class AppPage : ContentPage
     {
         var grid = new Grid { RowDefinitions = [new(GridLength.Auto), new(GridLength.Star), new(GridLength.Auto)], Padding = new Thickness(16, 12, 16, 0), MaximumWidthRequest = ContentWidth + 32 };
         grid.Add(header);
+        content.VerticalOptions = LayoutOptions.Start;
         grid.Add(new ScrollView { Content = new ContentView { Content = content, Padding = new Thickness(0, 0, 0, 24) } }, 0, 1);
         if (footer is not null)
         {

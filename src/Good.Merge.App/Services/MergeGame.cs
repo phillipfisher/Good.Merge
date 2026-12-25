@@ -9,7 +9,7 @@ namespace Good.Merge.App.Services;
 /// <summary>Connects Good Merge to the shared players. Good Family owns the players; this game only keys its data by their ID.</summary>
 public sealed class MergeGame : IGoodGame
 {
-    private readonly PlayerFolders _folders = new(Path.Combine(FileSystem.Current.AppDataDirectory, "players"));
+    private readonly PlayerFolders _folders = new(FileSystem.Current.AppDataDirectory);
 
     public Page CreateMainPage(ProfileSummary player) => App.CreateRoot();
 

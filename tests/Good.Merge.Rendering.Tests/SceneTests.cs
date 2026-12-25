@@ -117,6 +117,25 @@ public sealed class SceneTests
     }
 
     [Fact]
+    public void The_placement_preview_is_never_hidden_behind_a_building()
+    {
+        // Cell 1,1 is at the back of a finished building.
+        var free = Preview(new ZoneEngine(Garden, new SeededRandomSource(1)).CreateInitialState());
+        var behind = Preview(Finished);
+        Assert.Equal(free, behind);
+
+        SKRectI Preview(ZoneState state)
+        {
+            var scene = Scene(state, 1000, 700);
+            scene.ShowSites = false;
+            scene.AmbientMotion = false;
+            var before = Paint(scene, 1000, 700);
+            scene.Ghost = new PlacementGhost("g", "decor.extra.lamp", 1, 1, false, false);
+            return Changed(before, Paint(scene, 1000, 700));
+        }
+    }
+
+    [Fact]
     public void Mirroring_keeps_the_front_corner_in_place()
     {
         // Pixels differ, but the covered columns are the reflection around the anchor.

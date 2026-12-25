@@ -8,6 +8,7 @@ namespace Good.Merge.App.Pages;
 
 public sealed class AboutPage : SettingsSubPage
 {
+    private const string Website = "https://phillipfisher.github.io/Good.Games.Website/";
     private const string Repository = "https://github.com/phillipfisher/Good.Merge";
 
     protected override string PageTitle => S.About;
@@ -20,8 +21,8 @@ public sealed class AboutPage : SettingsSubPage
             14,
             Ui.Card(Ui.Column(6, logo, Ui.Heading("Good Merge", 24, TextAlignment.Center), Ui.Text(string.Format(S.Culture, S.Version, AppVersion.Display, AppVersion.Build), 14, secondary: true, align: TextAlignment.Center), Ui.Text(S.Slogan, 14, bold: true, align: TextAlignment.Center))),
             Ui.Rows(
-                Ui.Row(null, S.GoodGames, S.GoodGamesText, () => OpenAsync("https://github.com/phillipfisher/Good.Games")),
-                Ui.Row(null, S.GoodFamily, S.GoodFamilyText, () => OpenAsync("https://github.com/phillipfisher/Good.Family")),
+                Ui.Row(null, S.GoodGames, S.GoodGamesText, () => OpenAsync(Website)),
+                Ui.Row(null, S.GoodFamily, S.GoodFamilyText, () => OpenAsync(Website + "good-family/")),
                 Ui.Row(null, S.Philosophy, null, Go(() => new TextPage(S.Philosophy, () => Task.FromResult(S.PhilosophyText)))),
                 Ui.Row(null, S.Contact, S.ContactText, () => OpenAsync(Repository + "/issues")),
                 Ui.Row(null, S.Privacy, null, Go(() => new TextPage(S.Privacy, () => TextPage.AssetAsync("privacy.md")))),

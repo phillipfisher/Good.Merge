@@ -4,6 +4,10 @@
 
 Validation at baseline: JSON Schema draft 2020-12 metaschema checks; all fixture JSON documents validate; manifest SHA-256 matches payload; tested rejecting extra gameplay fields in theme, 3-input recipe, generator energy costs, and traversal path; ZIP archive integrity verified. Cross-file/engine semantics are documented and manually reviewed, not a substitute for a dedicated validator or runtime tests. The production Garden zone and actual art are the next phase.
 
+## Backup
+
+`backup` is a player backup with the progress of `save` and a few settings.
+
 ## Version 2
 
 `v2/minimal-zone` is version 1.1.0 of the same zone: `decor.move` may be mirrored and `decor.three` is a style with two requirements. It is a compatible update of `minimal-zone`. `v2/save` belongs to it and holds a partial delivery and a mirrored decoration. `v2/catalog` adds a description and a preview.

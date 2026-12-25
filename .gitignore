@@ -283,6 +283,8 @@ Generated_Code/
 # because we have git ;-)
 _UpgradeReport_Files/
 Backup*/
+!/schemas/**/backup/
+!/examples/backup/
 UpgradeLog*.XML
 UpgradeLog*.htm
 ServiceFabricBackup/

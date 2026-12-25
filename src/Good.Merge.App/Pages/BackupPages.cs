@@ -19,26 +19,102 @@ public sealed class BackupsPage : SettingsSubPage
             14,
             Ui.Card(Ui.Line(new IconView(problem ? Icons.Warning : Icons.CheckCircle, 26), Ui.Column(2, Ui.Heading(problem ? S.SaveFailedTitle : S.ProgressSaved), Ui.Text(string.Format(S.Culture, S.ProgressSavedText, Host.PlayerName), 13.5, secondary: true)))),
             Ui.Rows(
+                Ui.Row(null, S.ExportBackup, S.ExportBackupText, () => ExportBackupAsync(this)),
+                Ui.Row(null, S.RestoreBackup, S.RestoreBackupText, () => PickImportAsync(this, S.RestoreBackup))),
+            Ui.Rows(
                 Ui.Row(null, S.Export, S.ExportText, Go(() => new ChooseSavePage(reset: false))),
-                Ui.Row(null, S.Import, S.ImportText, () => PickImportAsync(this)),
+                Ui.Row(null, S.Import, S.ImportText, () => PickImportAsync(this, S.Import)),
                 Ui.Row(null, S.ResetZone, S.ResetZoneText, Go(() => new ChooseSavePage(reset: true))),
                 Ui.Row(null, S.ResetAll, S.ResetAllText, ResetAllAsync)));
     }
 
+    /// <summary>Saves or shares one file with everything of the active player.</summary>
+    internal static async Task ExportBackupAsync(AppPage page)
+    {
+        var how = await page.ShowAsync(new Sheet(S.ExportBackup, _ => Ui.Text(S.BackupNote, secondary: true), s => Ui.Column(
+            8,
+            Ui.Primary(S.SaveToFiles, () => s.CloseAsync("save")),
+            Ui.Outline(S.Share, () => s.CloseAsync("share")),
+            Ui.Outline(S.Cancel, () => s.CloseAsync()))));
+        if (how is null)
+        {
+            return;
+        }
+
+        var name = string.Create(System.Globalization.CultureInfo.InvariantCulture, $"Good Merge {DateTime.Now:yyyy-MM-dd}{FileHelpers.BackupExtension}");
+        var path = System.IO.Path.Combine(FileHelpers.ShareDir, name);
+        try
+        {
+            IReadOnlyList<string> missing;
+            await using (var target = File.Create(path))
+            {
+                missing = await Host.Player.BackupAsync(target, AppVersion.Display, DateTimeOffset.UtcNow);
+            }
+
+            if (missing.Count > 0)
+            {
+                await page.TellAsync(S.ExportBackup, string.Format(S.Culture, S.BackupIncomplete, string.Join(", ", missing.Select(ChooseSavePage.ZoneName))));
+            }
+
+            if (how == "share")
+            {
+                // The receiving app reads the file later; old files in this folder are removed at the next start.
+                await Share.Default.RequestAsync(new ShareFileRequest(S.ExportBackup, new ShareFile(path, FileHelpers.BackupMime)));
+                return;
+            }
+
+            var result = await PlatformFilesFactory.Create().ExportAsync(path, name, FileHelpers.BackupMime);
+            FileHelpers.TryDelete(path);
+            if (result == FileOpResult.Done)
+            {
+                page.Toast(S.BackupSaved);
+            }
+            else if (result != FileOpResult.Cancelled)
+            {
+                await page.TellAsync(S.ExportFailedTitle, S.ExportFailedText);
+            }
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or DamagedSaveException or FeatureNotSupportedException)
+        {
+            FileHelpers.TryDelete(path);
+            await page.TellAsync(S.ExportFailedTitle, S.ExportFailedText);
+        }
+    }
+
+    /// <summary>Opens the page that fits the file, whichever button or app it came from.</summary>
+    internal static async Task ReviewAsync(string name, string path, bool restore = false)
+    {
+        var backup = await Task.Run(() =>
+        {
+            try
+            {
+                using var stream = File.OpenRead(path);
+                using var archive = new PackageArchive(stream);
+                return BackupPackage.IsBackup(archive);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or PackageException)
+            {
+                // Unreadable: explain it in the words of what the player wanted to do.
+                return restore || name.EndsWith(FileHelpers.BackupExtension, StringComparison.OrdinalIgnoreCase);
+            }
+        });
+        await Nav.PushAsync(backup ? new RestorePage(name, path) : new ImportPage(name, path));
+    }
+
     /// <summary>The system's file picker; the chosen file is copied before anything reads it.</summary>
-    internal static async Task PickImportAsync(AppPage page)
+    internal static async Task PickImportAsync(AppPage page, string title)
     {
         try
         {
             var file = await FilePicker.Default.PickAsync(new PickOptions
             {
-                PickerTitle = S.Import,
+                PickerTitle = title,
                 FileTypes = new FilePickerFileType(new Dictionary<DevicePlatform, IEnumerable<string>>
                 {
-                    [DevicePlatform.WinUI] = [FileHelpers.SaveExtension],
+                    [DevicePlatform.WinUI] = [FileHelpers.BackupExtension, FileHelpers.SaveExtension],
                     [DevicePlatform.Android] = ["*/*"],
-                    [DevicePlatform.iOS] = ["com.phillipfisher.goodmerge.save", "public.data"],
-                    [DevicePlatform.MacCatalyst] = ["com.phillipfisher.goodmerge.save", "public.data"],
+                    [DevicePlatform.iOS] = ["com.phillipfisher.goodmerge.backup", "com.phillipfisher.goodmerge.save", "public.data"],
+                    [DevicePlatform.MacCatalyst] = ["com.phillipfisher.goodmerge.backup", "com.phillipfisher.goodmerge.save", "public.data"],
                 }),
             });
             if (file is null)
@@ -49,16 +125,16 @@ public sealed class BackupsPage : SettingsSubPage
             await using var stream = await file.OpenReadAsync();
             if (await FileHelpers.CopyBoundedAsync(stream, file.FileName) is { } path)
             {
-                await Nav.PushAsync(new ImportPage(file.FileName, path));
+                await ReviewAsync(file.FileName, path, restore: title == S.RestoreBackup);
             }
             else
             {
-                await page.TellAsync(S.ImportInvalidTitle, S.ImportInvalid);
+                await page.TellAsync(title == S.RestoreBackup ? S.RestoreInvalidTitle : S.ImportInvalidTitle, title == S.RestoreBackup ? S.RestoreInvalid : S.ImportInvalid);
             }
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException)
         {
-            await page.TellAsync(S.ImportInvalidTitle, S.ImportUnreadable);
+            await page.TellAsync(title == S.RestoreBackup ? S.RestoreInvalidTitle : S.ImportInvalidTitle, S.ImportUnreadable);
         }
     }
 
@@ -70,7 +146,7 @@ public sealed class BackupsPage : SettingsSubPage
             return;
         }
 
-        if (await AskAsync(S.ResetAllTitle, string.Format(S.Culture, S.ResetAllQuestion, Host.PlayerName), S.Cancel, S.ResetAllAction, danger: true))
+        if (await AskAsync(S.ResetAllTitle, string.Format(S.Culture, S.ResetAllQuestion, Host.PlayerName), S.Cancel, S.ResetAllAction, danger: true, extra: (S.ExportFirst, () => ExportBackupAsync(this))))
         {
             await ResetAsync(this, () => Host.Player.ResetAll());
         }
@@ -252,7 +328,7 @@ public sealed class ImportPage(string fileName, string path) : SettingsSubPage
         await Nav.PopAsync();
         if (Nav.Top is { } page)
         {
-            await BackupsPage.PickImportAsync(page);
+            await BackupsPage.PickImportAsync(page, S.Import);
         }
     }
 
@@ -279,5 +355,138 @@ public sealed class ImportPage(string fileName, string path) : SettingsSubPage
 
         await Nav.HomeAsync();
         Nav.Top?.Toast(S.ImportDone);
+    }
+}
+
+/// <summary>Compares a checked backup with this device, zone by zone, before anything is replaced.</summary>
+public sealed class RestorePage(string fileName, string path) : SettingsSubPage
+{
+    private readonly HashSet<string> _chosen = [];
+    private RestorePlan? _plan;
+    private bool _settings;
+    private bool _busy;
+
+    protected override string PageTitle => S.RestoreBackup;
+
+    protected override View Build()
+    {
+        if (_plan is null || _busy)
+        {
+            return Scrolling(Header(PageTitle), new ActivityIndicator { IsRunning = true, HeightRequest = 60 }.Themed(ActivityIndicator.ColorProperty, Theme.Accent));
+        }
+
+        var buttons = _plan.Backup is not null
+            ? Ui.Split(Ui.Outline(S.Cancel, () => Nav.PopAsync()), Ui.Primary(S.Restore, RestoreAsync, _chosen.Count > 0 || _settings))
+            : Ui.Split(Ui.Outline(S.Close, () => Nav.PopAsync()), Ui.Primary(S.ChooseAnother, ChooseAnotherAsync));
+        return Scrolling(Header(PageTitle), Rows(), buttons);
+    }
+
+    protected override View Rows()
+    {
+        if (_plan!.Backup is not { } backup)
+        {
+            return Ui.Empty(Icons.Warning, S.RestoreInvalidTitle, (_plan.Problem == ImportProblem.NeedsNewerApp ? S.ImportNeedsApp : S.RestoreInvalid) + " " + S.ImportUnchanged);
+        }
+
+        var zones = _plan.Zones.Select(ZoneRow).ToArray();
+        return Ui.Column(
+            12,
+            Ui.Card(Ui.Column(4, Ui.Text(S.SelectedFile, 13.5, secondary: true), Ui.Heading(fileName, 16), Ui.Text(string.Format(S.Culture, S.BackupMade, backup.CreatedAt.ToLocalTime(), backup.AppVersion), 13.5, secondary: true))),
+            zones.Length > 0 ? Ui.Rows(zones) : Ui.Card(Ui.Text(S.BackupNoZones, secondary: true)),
+            backup.Settings is null ? null : Ui.Rows(Ui.SwitchRow(null, S.RestoreSettings, S.RestoreSettingsText, _settings, on => Change(() => _settings = on))),
+            Ui.Note(string.Format(S.Culture, S.RestoreNote, Host.PlayerName)));
+    }
+
+    protected override async void OnAppearing()
+    {
+        base.OnAppearing();
+        if (_plan is not null)
+        {
+            return;
+        }
+
+        var plan = await Task.Run(() =>
+        {
+            try
+            {
+                using var stream = File.OpenRead(path);
+                return Host.Player.CheckBackup(stream);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or PackageException)
+            {
+                return new RestorePlan(ImportProblem.Invalid, null, []);
+            }
+        });
+        FileHelpers.TryDelete(path);
+        _chosen.UnionWith(plan.Zones.Where(z => z.Suggested).Select(z => z.Backup.ZoneId));
+        _settings = plan.Backup?.Settings is not null;
+        _plan = plan;
+        Rebuild();
+    }
+
+    protected override Task OnBackAsync() => _busy ? Task.CompletedTask : base.OnBackAsync();
+
+    private View ZoneRow(RestoreZone zone)
+    {
+        var id = zone.Backup.ZoneId;
+        var name = ChooseSavePage.ZoneName(id);
+        var progress = zone.Current is { } now
+            ? string.Format(S.Culture, S.RestoreCompare, zone.Completed, zone.Total, now.Completed, now.Total)
+            : string.Format(S.Culture, S.RestoreNew, zone.Completed, zone.Total);
+        var note = zone.Status switch
+        {
+            RestoreStatus.Same => S.RestoreSame,
+            RestoreStatus.NeedsNewerZone => S.ImportNeedsNewerZone,
+            RestoreStatus.Invalid => S.RestoreZoneInvalid,
+            _ when !zone.Suggested => S.RestoreFurther,
+            _ when !zone.Installed => S.RestoreNotInstalled,
+            _ => null,
+        };
+        var text = note is null ? progress : progress + "\n" + note;
+        return zone.Status == RestoreStatus.Available
+            ? Ui.SwitchRow(null, name, text, _chosen.Contains(id), on => Change(() => _ = on ? _chosen.Add(id) : _chosen.Remove(id)))
+            : Ui.Row(null, name, text);
+    }
+
+    private void Change(Action change)
+    {
+        change();
+        Rebuild();
+    }
+
+    private async Task ChooseAnotherAsync()
+    {
+        await Nav.PopAsync();
+        if (Nav.Top is { } page)
+        {
+            await BackupsPage.PickImportAsync(page, S.RestoreBackup);
+        }
+    }
+
+    private async Task RestoreAsync()
+    {
+        var replaced = _plan!.Zones.Where(z => z.Current is not null && _chosen.Contains(z.Backup.ZoneId)).Select(z => ChooseSavePage.ZoneName(z.Backup.ZoneId)).ToList();
+        if (replaced.Count > 0 && !await AskAsync(S.RestoreTitle, string.Format(S.Culture, S.RestoreQuestion, Host.PlayerName, string.Join(", ", replaced)), S.Cancel, S.Restore, danger: true))
+        {
+            return;
+        }
+
+        _busy = true;
+        Rebuild();
+        try
+        {
+            await Host.Player.RestoreAsync(_plan, _chosen, _settings);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            _busy = false;
+            Rebuild();
+            await TellAsync(S.RestoreFailedTitle, S.ImportFailedText);
+            return;
+        }
+
+        await Host.ReopenAsync();
+        await Nav.HomeAsync();
+        Nav.Top?.Toast(S.RestoreDone);
     }
 }

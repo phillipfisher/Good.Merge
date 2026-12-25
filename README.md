@@ -13,6 +13,7 @@ Good Merge is a free, family-friendly, offline-first merge-and-decorate game, wr
 - [Zone (.goodmerge)](docs/formats/GOODMERGE.md)
 - [Theme (.goodmergetheme)](docs/formats/GOODMERGETHEME.md)
 - [Save (.goodmergesave)](docs/formats/GOODMERGESAVE.md)
+- [Player backup (.goodmergebackup)](docs/formats/GOODMERGEBACKUP.md)
 - [Catalog](docs/formats/CATALOG.md)
 - [Version 1 JSON schemas](schemas/v1/README.md) · [Version 2 additions](schemas/v2/README.md)
 - [Content authoring](docs/content/ZONE-AUTHORING.md) · [Theme authoring](docs/content/THEME-AUTHORING.md) · [Art standards](docs/content/ART-STANDARDS.md)

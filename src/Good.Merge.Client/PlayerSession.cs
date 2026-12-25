@@ -1,3 +1,6 @@
+using System.Globalization;
+using System.Text.Json;
+using System.Text.Json.Nodes;
 using Good.Merge.Content;
 using Good.Merge.Engine;
 
@@ -18,6 +21,31 @@ public enum ImportProblem
 /// <summary>A checked save that has not replaced anything yet.</summary>
 public sealed record ImportCandidate(ImportProblem Problem, string Detail, SaveContent? Save, ZoneContent? Zone);
 
+public enum RestoreStatus
+{
+    /// <summary>The backup and this device differ, or the device has no progress there.</summary>
+    Available,
+
+    /// <summary>The device already has exactly this progress.</summary>
+    Same,
+
+    NeedsNewerZone,
+
+    /// <summary>The progress does not fit the installed zone.</summary>
+    Invalid,
+}
+
+/// <summary>One zone of a checked backup beside what the device has now.</summary>
+/// <param name="Installed">When false, the progress can be restored but only played after a download.</param>
+public sealed record RestoreZone(BackupZone Backup, SaveHeader? Current, RestoreStatus Status, int Completed, int Total, bool Installed)
+{
+    /// <summary>Like Good Pixel, a restore does not lose completed work unless the player asks for that.</summary>
+    public bool Suggested => Status == RestoreStatus.Available && (Current is null || Completed >= Current.Completed);
+}
+
+/// <summary>A checked backup that has not changed anything yet.</summary>
+public sealed record RestorePlan(ImportProblem Problem, BackupContent? Backup, IReadOnlyList<RestoreZone> Zones);
+
 /// <summary>Everything that belongs to one player: progress, preferences and the open zone. Keyed by the shared player ID.</summary>
 public sealed class PlayerSession
 {
@@ -30,6 +58,7 @@ public sealed class PlayerSession
         _content = content;
         _random = random ?? new SystemRandomSource();
         _progress = new ProgressStore(Path.Combine(folder, "zones"), time);
+        _progress.Recover();
         Settings = new JsonFile<PlayerSettings>(Path.Combine(folder, "settings.json"), ClientJson.Default.PlayerSettings);
         View = new JsonFile<ViewState>(Path.Combine(folder, "view.json"), ClientJson.Default.ViewState);
     }
@@ -144,6 +173,75 @@ public sealed class PlayerSession
         await StartOverAsync(engine, engine.Refresh(save.State));
     }
 
+    /// <summary>Writes everything of this player into one file. Returns zones that are missing in it because their files are damaged.</summary>
+    public async Task<IReadOnlyList<string>> BackupAsync(Stream target, string appVersion, DateTimeOffset now)
+    {
+        await FlushAsync();
+        return await Task.Run(() =>
+        {
+            var zones = new List<BackupZone>();
+            foreach (var zoneId in _progress.Headers().Keys.Order(StringComparer.Ordinal))
+            {
+                var (_, header, state) = _progress.Load(zoneId);
+                zones.Add(new BackupZone(zoneId, header!.ContentVersion, header.Completed, header.Total, header.SavedAt, state!));
+            }
+
+            var last = zones.Any(z => z.ZoneId == View.Current.LastZoneId) ? View.Current.LastZoneId : null;
+            var settings = JsonSerializer.SerializeToUtf8Bytes(Settings.Current, ClientJson.Default.PlayerSettings);
+            BackupPackage.Write(target, new BackupContent(now, appVersion, View.Current.Tutorial.ToString(), last, zones, settings));
+            return _progress.Damaged();
+        });
+    }
+
+    /// <summary>Checks a backup completely and compares it with this device, without changing anything.</summary>
+    public RestorePlan CheckBackup(Stream file)
+    {
+        BackupContent backup;
+        try
+        {
+            using var archive = new PackageArchive(file);
+            backup = BackupPackage.Read(archive);
+        }
+        catch (PackageException ex)
+        {
+            return new RestorePlan(ex.Error == PackageError.NeedsNewerApp ? ImportProblem.NeedsNewerApp : ImportProblem.Invalid, null, []);
+        }
+
+        var current = _progress.Headers();
+        return new RestorePlan(ImportProblem.None, backup, [.. backup.Zones.Select(z => Compare(z, current.GetValueOrDefault(z.ZoneId)))]);
+    }
+
+    /// <summary>
+    /// Replaces the chosen zones, all or none. Zones that are not chosen or not in the backup stay as they are. No zone is
+    /// open afterwards.
+    /// </summary>
+    public async Task RestoreAsync(RestorePlan plan, IReadOnlyCollection<string> zoneIds, bool settings)
+    {
+        ArgumentNullException.ThrowIfNull(plan);
+        var backup = plan.Backup ?? throw new ArgumentException("Only a checked backup can be restored.", nameof(plan));
+        var chosen = plan.Zones.Where(z => z.Status == RestoreStatus.Available && zoneIds.Contains(z.Backup.ZoneId)).ToList();
+        await FlushAsync();
+        if (chosen.Count > 0)
+        {
+            await Task.Run(() => _progress.Replace(store =>
+            {
+                foreach (var zone in chosen)
+                {
+                    store.Save(zone.Backup.ZoneId, zone.Backup.ContentVersion, zone.Backup.State, zone.Completed, zone.Total);
+                }
+            }));
+            Zone = null;
+        }
+
+        var last = chosen.Any(z => z.Installed && z.Backup.ZoneId == backup.LastZoneId) ? backup.LastZoneId : null;
+        var tutorial = Enum.Parse<TutorialStep>(backup.Tutorial);
+        View.Update(v => v with { LastZoneId = last ?? v.LastZoneId, Tutorial = tutorial > v.Tutorial ? tutorial : v.Tutorial });
+        if (settings && backup.Settings is { } saved)
+        {
+            Settings.Update(s => Merge(s, saved));
+        }
+    }
+
     /// <summary>Erases this player's progress in one zone, including the backup, because erasing is the point.</summary>
     public void ResetZone(string zoneId)
     {
@@ -169,6 +267,57 @@ public sealed class PlayerSession
 
     /// <summary>Starts a zone again whose save is unreadable. The damaged files are kept.</summary>
     public void SetAsideDamaged(string zoneId) => _progress.SetAsideDamaged(zoneId);
+
+    private RestoreZone Compare(BackupZone backup, SaveHeader? current)
+    {
+        var (completed, total, status, installed) = (Math.Min(backup.Completed, backup.Total), backup.Total, RestoreStatus.Available, _content.FindZone(backup.ZoneId) is not null);
+        if (installed)
+        {
+            var zone = _content.LoadZone(backup.ZoneId);
+            if (EngineInfo.Compare(backup.ContentVersion, zone.Manifest.ContentVersion) > 0)
+            {
+                status = RestoreStatus.NeedsNewerZone;
+            }
+            else if (StateValidator.Validate(zone, backup.State).Count > 0)
+            {
+                status = RestoreStatus.Invalid;
+            }
+            else
+            {
+                (completed, total) = (new ZoneEngine(zone, _random).CompletedMainProjects(backup.State), zone.Zone.CompletionProjectIds.Count);
+            }
+        }
+
+        if (status == RestoreStatus.Available && current?.Sha256 == PackageWriter.Hash(SavePackage.WriteProgress(backup.State)))
+        {
+            status = RestoreStatus.Same;
+        }
+
+        return new RestoreZone(backup, current, status, completed, total, installed);
+    }
+
+    /// <summary>Lays the preferences of a backup over the current ones, so that missing ones keep their value.</summary>
+    private static PlayerSettings Merge(PlayerSettings current, byte[] saved)
+    {
+        var merged = JsonSerializer.SerializeToNode(current, ClientJson.Default.PlayerSettings)!.AsObject();
+        // No language means "follow the system", which is a choice too.
+        merged.Remove("language");
+        foreach (var (name, value) in JsonNode.Parse(saved)!.AsObject())
+        {
+            merged[name] = value?.DeepClone();
+        }
+
+        var settings = merged.Deserialize(ClientJson.Default.PlayerSettings)!;
+        try
+        {
+            _ = settings.Language is { } language ? new CultureInfo(language) : null;
+            return settings;
+        }
+        catch (CultureNotFoundException)
+        {
+            return settings with { Language = current.Language };
+        }
+    }
 
     private async Task StartOverAsync(ZoneEngine engine, ZoneState state)
     {

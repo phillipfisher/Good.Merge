@@ -18,11 +18,11 @@ namespace Good.Merge.App;
     [Intent.ActionView],
     Categories = [Intent.CategoryDefault, Intent.CategoryBrowsable],
     DataSchemes = ["content", "file"],
-    DataMimeTypes = [FileHelpers.SaveMime, "application/octet-stream"])]
+    DataMimeTypes = [FileHelpers.SaveMime, FileHelpers.BackupMime, "application/octet-stream"])]
 [IntentFilter(
     [Intent.ActionSend],
     Categories = [Intent.CategoryDefault],
-    DataMimeTypes = [FileHelpers.SaveMime, "application/octet-stream"])]
+    DataMimeTypes = [FileHelpers.SaveMime, FileHelpers.BackupMime, "application/octet-stream"])]
 public class MainActivity : MauiAppCompatActivity
 {
     protected override void OnCreate(Bundle? savedInstanceState)

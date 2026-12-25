@@ -13,6 +13,7 @@ namespace Good.Merge.Content;
 [JsonSerializable(typeof(ZoneManifest))]
 [JsonSerializable(typeof(ThemeManifest))]
 [JsonSerializable(typeof(SaveManifest))]
+[JsonSerializable(typeof(BackupManifest))]
 [JsonSerializable(typeof(ZoneDef))]
 [JsonSerializable(typeof(BoardDef))]
 [JsonSerializable(typeof(LayoutDef))]

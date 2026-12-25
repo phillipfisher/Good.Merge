@@ -113,7 +113,7 @@ public sealed class HomePage : AppPage
     {
         if (Nav.Top is HomePage && IncomingSaves.TryTake(out var file))
         {
-            await Nav.PushAsync(new ImportPage(file.Name, file.Path));
+            await BackupsPage.ReviewAsync(file.Name, file.Path);
         }
     });
 

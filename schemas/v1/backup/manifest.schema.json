@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "backup/manifest",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "backup"
+    },
+    "formatVersion": {
+      "const": 1
+    },
+    "createdAt": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\dZ$"
+    },
+    "appVersion": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40
+    },
+    "tutorial": {
+      "enum": [
+        "Generate",
+        "Merge",
+        "Deliver",
+        "Done"
+      ]
+    },
+    "lastZoneId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+    },
+    "zones": {
+      "type": "array",
+      "maxItems": 1000,
+      "items": {
+        "type": "object",
+        "properties": {
+          "zoneId": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+          },
+          "contentVersion": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+          },
+          "progressVersion": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "completed": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000
+          },
+          "savedAt": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\dZ$"
+          }
+        },
+        "required": [
+          "zoneId",
+          "contentVersion",
+          "progressVersion",
+          "completed",
+          "total",
+          "savedAt"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "files": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^(settings|zones/[0-9a-f-]{36})\\.json$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{64}$"
+      }
+    }
+  },
+  "required": [
+    "type",
+    "formatVersion",
+    "createdAt",
+    "appVersion",
+    "tutorial",
+    "zones",
+    "files"
+  ],
+  "additionalProperties": false
+}

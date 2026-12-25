@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "backup/settings",
+  "description": "A missing language means the system language; any other missing preference keeps its current value. Unknown ones are ignored, so a newer app's preference never blocks restoring progress.",
+  "type": "object",
+  "properties": {
+    "mergeHints": {
+      "type": "boolean"
+    },
+    "confirmRecycling": {
+      "type": "boolean"
+    },
+    "outputPreview": {
+      "type": "boolean"
+    },
+    "celebrations": {
+      "type": "boolean"
+    },
+    "tutorialTips": {
+      "type": "boolean"
+    },
+    "music": {
+      "type": "boolean"
+    },
+    "sound": {
+      "type": "boolean"
+    },
+    "haptics": {
+      "type": "boolean"
+    },
+    "ambientAnimations": {
+      "type": "boolean"
+    },
+    "reduceMotion": {
+      "type": "boolean"
+    },
+    "highContrast": {
+      "type": "boolean"
+    },
+    "tierNumbers": {
+      "type": "boolean"
+    },
+    "extraIndicators": {
+      "type": "boolean"
+    },
+    "tapToMerge": {
+      "type": "boolean"
+    },
+    "musicVolume": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "soundVolume": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "mode": {
+      "enum": [
+        "System",
+        "Light",
+        "Dark"
+      ]
+    },
+    "textSize": {
+      "enum": [
+        "System",
+        "Large",
+        "ExtraLarge"
+      ]
+    },
+    "language": {
+      "type": "string",
+      "maxLength": 20,
+      "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$"
+    },
+    "zoneThemes": {
+      "type": "string",
+      "maxLength": 100000,
+      "pattern": "^([0-9a-f-]{36}=[0-9a-f-]{36}(;(?=.)|$))*$"
+    }
+  }
+}

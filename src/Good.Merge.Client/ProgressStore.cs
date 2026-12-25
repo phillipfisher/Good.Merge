@@ -35,6 +35,10 @@ public sealed class ProgressStore(string folder, TimeProvider? time = null)
 {
     private readonly TimeProvider _time = time ?? TimeProvider.System;
 
+    private string OldFolder => folder + ".old";
+
+    private string NewFolder => folder + ".new";
+
     /// <summary>Every zone this player has progress in, including zones that are not installed now.</summary>
     public IReadOnlyDictionary<string, SaveHeader> Headers()
     {
@@ -51,6 +55,15 @@ public sealed class ProgressStore(string folder, TimeProvider? time = null)
         }
 
         return headers;
+    }
+
+    /// <summary>Zones with files that cannot be read any more.</summary>
+    public IReadOnlyList<string> Damaged()
+    {
+        var readable = Headers();
+        return Directory.Exists(folder)
+            ? [.. Directory.EnumerateFiles(folder, "*.save*").Select(f => Path.GetFileName(f).Split('.')[0]).Distinct().Where(z => !readable.ContainsKey(z))]
+            : [];
     }
 
     public StoredProgress Load(string zoneId)
@@ -98,6 +111,66 @@ public sealed class ProgressStore(string folder, TimeProvider? time = null)
         foreach (var path in new[] { PathOf(zoneId), BackupOf(zoneId) }.Where(File.Exists))
         {
             File.Move(path, Path.Combine(kept, $"{stamp}-{Path.GetFileName(path)}"), overwrite: true);
+        }
+    }
+
+    /// <summary>
+    /// Changes several zones completely or not at all: the changes are made in a copy of the folder, which then takes its
+    /// place. When the app is stopped in between, <see cref="Recover"/> finds either the old or the new folder.
+    /// </summary>
+    public void Replace(Action<ProgressStore> change)
+    {
+        ArgumentNullException.ThrowIfNull(change);
+        Recover();
+        try
+        {
+            Directory.CreateDirectory(folder);
+            foreach (var path in Directory.EnumerateFiles(folder, "*", SearchOption.AllDirectories))
+            {
+                var copy = Path.Combine(NewFolder, Path.GetRelativePath(folder, path));
+                Directory.CreateDirectory(Path.GetDirectoryName(copy)!);
+                File.Copy(path, copy);
+            }
+
+            change(new ProgressStore(NewFolder, _time));
+            Directory.CreateDirectory(NewFolder);
+            Directory.Move(folder, OldFolder);
+            Directory.Move(NewFolder, folder);
+        }
+        catch
+        {
+            Recover();
+            throw;
+        }
+
+        TryDeleteFolder(OldFolder);
+    }
+
+    /// <summary>Finishes or undoes an interrupted <see cref="Replace"/>. Until the last step the old folder counts.</summary>
+    public void Recover()
+    {
+        if (!Directory.Exists(folder) && Directory.Exists(OldFolder))
+        {
+            Directory.Move(OldFolder, folder);
+        }
+
+        TryDeleteFolder(OldFolder);
+        TryDeleteFolder(NewFolder);
+    }
+
+    private static void TryDeleteFolder(string path)
+    {
+        try
+        {
+            if (Directory.Exists(path))
+            {
+                Directory.Delete(path, recursive: true);
+            }
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            // It is only a leftover; the next start tries again.
+            System.Diagnostics.Debug.WriteLine(ex);
         }
     }
 

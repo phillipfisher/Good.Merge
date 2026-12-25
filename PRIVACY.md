@@ -18,6 +18,8 @@ Good Merge is a free, all-ages game. It has no ads, purchases, subscriptions, an
 ## Exported saves
 A `.goodmergesave` file is created only when you choose Export. It contains the progress of one zone. It has no player name, picture, PIN or device information. An import happens only after you choose a file and confirm the replacement.
 
+A `.goodmergebackup` file is created only when you choose Export Backup. It contains the progress in all zones and the settings of the active player, but also no name, picture, PIN or device information. It is not encrypted. A restore happens only after you choose a file and confirm it.
+
 ## Permissions
 - Internet and network state: catalog and downloads.
 - Vibration on Android: gentle haptics, which you can turn off.

@@ -5,6 +5,7 @@
 - `.goodmerge`: immutable self-contained gameplay zone and complete base assets.
 - `.goodmergetheme`: optional presentation overrides; cannot define gameplay.
 - `.goodmergesave`: portable progress for one zone; no required theme or asset file.
+- `.goodmergebackup`: all progress and settings of one player.
 
 A generic C# engine interprets declarative zone data. Cross-platform mobile (iOS/Android) and desktop are targets. The app is a .NET MAUI shell with SkiaSharp scenes; neither is a file-format dependency. [IMPLEMENTATION-PLAN](IMPLEMENTATION-PLAN.md#structure) lists the projects and their dependencies. Render a layered 2D isometric scene; no full 3D or scripts required. Keep pure domain rules independent of UI, persistence, rendering, content download and device APIs so they can be tested headlessly.
 

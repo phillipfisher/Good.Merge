@@ -66,6 +66,9 @@ static string Describe(IPackageSource source)
         case "theme":
             var theme = ThemeContent.Load(source);
             return $"Valid theme '{theme.Manifest.Name}' {theme.Manifest.ContentVersion}: {theme.Assets.Count} overrides.";
+        case "backup":
+            var backup = BackupPackage.Read(source);
+            return $"Valid backup of {backup.Zones.Count} zone(s), made with Good Merge {backup.AppVersion}. Its progress still has to be checked against the installed zones.";
         case "save":
             var save = SavePackage.Read(source);
             return $"Valid save of zone {save.ZoneId}, content {save.ContentVersion}. It still has to be checked against the installed zone.";

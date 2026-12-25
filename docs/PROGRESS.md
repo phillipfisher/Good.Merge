@@ -21,10 +21,11 @@ Read this first when continuing the work. The plan is in [IMPLEMENTATION-PLAN](I
 
 ## Verified on 24 December 2026
 
-- Tests: engine 63, client 23, content 51, rendering 17; all passed locally, on Linux and on Windows.
+- Tests: engine 63, client 35, content 51, rendering 17; all passed locally, on Linux and on Windows.
 - CI builds: Android release, Windows release, iOS simulator.
 - Android 17 emulator: the debug and the trimmed release build. The release starts in 1.4 seconds.
 - World drawing for a 984 x 1740 picture: 22.5 ms before and 3.7 ms after the sampling change; zoomed in 55.6 and 11.3 ms. On the emulator a panning frame went from 133 to 48 ms, where Android's own settings app needs 34 ms.
+- Player backup on the Android emulator: export, reset everything, restore, restore over existing progress, share sheet, a broken file.
 - Windows: started, resized between the split and the single view, and every page opened through UI Automation.
 
 ## Not verified
@@ -38,6 +39,8 @@ Read this first when continuing the work. The plan is in [IMPLEMENTATION-PLAN](I
 ## Decisions worth knowing
 
 - The owner approved the app icon on 24 December 2026.
+- "Restore Backup" replaces whole zones and suggests keeping those where the device is further. See [GOODMERGEBACKUP](formats/GOODMERGEBACKUP.md).
+- "Explore Good Games" and "Good Family" in About open the Good Games website, not the repositories.
 - Decorating: tap a decoration in the drawer, then drag or tap its preview in the world, and confirm. Dragging directly out of the drawer is not supported, because the drawer scrolls.
 - Flip is hidden and the app brings its own catalog pictures, because the published Garden and Christmas use format version 1.
 - On phones shorter than 740 units a tutorial tip takes the place of the item panel, so that the board stays usable.

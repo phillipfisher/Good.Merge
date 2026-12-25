@@ -20,6 +20,8 @@ public static class FileHelpers
 {
     public const string SaveMime = "application/vnd.goodmerge.save+zip";
     public const string SaveExtension = ".goodmergesave";
+    public const string BackupMime = "application/vnd.goodmerge.backup+zip";
+    public const string BackupExtension = ".goodmergebackup";
 
     /// <summary>Far more than any save needs; the reader checks the contents again.</summary>
     public const long MaxIncomingBytes = 32L * 1024 * 1024;

@@ -34,8 +34,13 @@
   <data name="AudioNote" xml:space="preserve"><value>Turning off audio does not remove important game feedback.</value></data>
   <data name="AudioText" xml:space="preserve"><value>Music, sound effects and vibration</value></data>
   <data name="Back" xml:space="preserve"><value>Back</value></data>
+  <data name="BackupIncomplete" xml:space="preserve"><value>The saved progress of {0} is damaged, so the backup does not include it. Everything else is included.</value></data>
+  <data name="BackupMade" xml:space="preserve"><value>Made {0:g} with Good Merge {1}</value></data>
+  <data name="BackupNoZones" xml:space="preserve"><value>This backup contains no zone progress.</value></data>
+  <data name="BackupNote" xml:space="preserve"><value>The file contains the progress in every zone and the settings of this player. It has no name, picture or PIN. It is not encrypted.</value></data>
+  <data name="BackupSaved" xml:space="preserve"><value>Backup saved</value></data>
   <data name="Backups" xml:space="preserve"><value>Save Data &amp; Backups</value></data>
-  <data name="BackupsText" xml:space="preserve"><value>Export, import and reset progress</value></data>
+  <data name="BackupsText" xml:space="preserve"><value>Back up, restore and reset progress</value></data>
   <data name="BoardFullMerge" xml:space="preserve"><value>Board full · Merge or recycle an item to make space.</value></data>
   <data name="BoardFullMergeStore" xml:space="preserve"><value>Board full · Merge, store or recycle an item to make space.</value></data>
   <data name="BoardFullRecycle" xml:space="preserve"><value>Board full · Deliver or recycle an item to make space.</value></data>
@@ -126,13 +131,15 @@
   <data name="ErrorUnavailable" xml:space="preserve"><value>The download is not available right now.</value></data>
   <data name="ExploreZones" xml:space="preserve"><value>Explore Zones</value></data>
   <data name="ExploreZonesText" xml:space="preserve"><value>Choose a world to build and decorate.</value></data>
-  <data name="Export" xml:space="preserve"><value>Export</value></data>
+  <data name="Export" xml:space="preserve"><value>Export a zone</value></data>
+  <data name="ExportBackup" xml:space="preserve"><value>Export Backup</value></data>
+  <data name="ExportBackupText" xml:space="preserve"><value>All progress and settings in one file</value></data>
   <data name="ExportDone" xml:space="preserve"><value>Save exported</value></data>
   <data name="ExportFailedText" xml:space="preserve"><value>The file could not be written. Your progress on this device is unchanged.</value></data>
   <data name="ExportFailedTitle" xml:space="preserve"><value>Export unsuccessful</value></data>
   <data name="ExportFirst" xml:space="preserve"><value>Export a backup first</value></data>
   <data name="ExportNote" xml:space="preserve"><value>The file contains game progress only. It has no name, picture or PIN of the player.</value></data>
-  <data name="ExportText" xml:space="preserve"><value>Export a selected zone</value></data>
+  <data name="ExportText" xml:space="preserve"><value>Save the progress of one zone</value></data>
   <data name="ExportedAt" xml:space="preserve"><value>Exported {0:d}</value></data>
   <data name="ExtraLarge" xml:space="preserve"><value>Extra large</value></data>
   <data name="FailBoardFull" xml:space="preserve"><value>The board is full.</value></data>
@@ -172,7 +179,7 @@
   <data name="HighContrast" xml:space="preserve"><value>High contrast</value></data>
   <data name="HighContrastText" xml:space="preserve"><value>Stronger edges and text.</value></data>
   <data name="HowToMake" xml:space="preserve"><value>How to make it</value></data>
-  <data name="Import" xml:space="preserve"><value>Import</value></data>
+  <data name="Import" xml:space="preserve"><value>Import a zone</value></data>
   <data name="ImportDone" xml:space="preserve"><value>Save imported</value></data>
   <data name="ImportFailedText" xml:space="preserve"><value>Your previous progress is unchanged.</value></data>
   <data name="ImportFailedTitle" xml:space="preserve"><value>Import unsuccessful</value></data>
@@ -182,7 +189,7 @@
   <data name="ImportNeedsNewerZone" xml:space="preserve"><value>It was made with a newer version of this zone. Update the zone first.</value></data>
   <data name="ImportNeedsZone" xml:space="preserve"><value>Download {0} first, then import the save again.</value></data>
   <data name="ImportReplaces" xml:space="preserve"><value>Importing replaces this player's existing progress in {0}.</value></data>
-  <data name="ImportText" xml:space="preserve"><value>Restore a compatible zone save</value></data>
+  <data name="ImportText" xml:space="preserve"><value>Replace the progress of one zone</value></data>
   <data name="ImportUnchanged" xml:space="preserve"><value>Your existing progress was not changed.</value></data>
   <data name="ImportUnreadable" xml:space="preserve"><value>The file could not be opened.</value></data>
   <data name="ImportedProgress" xml:space="preserve"><value>Progress in this file</value></data>
@@ -366,9 +373,27 @@ Every player has their own progress. Parents manage players in Good Family.</val
   <data name="ResetZoneAction" xml:space="preserve"><value>Reset zone</value></data>
   <data name="ResetZoneText" xml:space="preserve"><value>Start that zone again</value></data>
   <data name="Restore" xml:space="preserve"><value>Restore</value></data>
+  <data name="RestoreBackup" xml:space="preserve"><value>Restore Backup</value></data>
+  <data name="RestoreBackupText" xml:space="preserve"><value>Bring back progress and settings</value></data>
+  <data name="RestoreCompare" xml:space="preserve"><value>Backup: {0} of {1} projects
+This device: {2} of {3}</value></data>
+  <data name="RestoreDone" xml:space="preserve"><value>Backup restored</value></data>
+  <data name="RestoreFailedTitle" xml:space="preserve"><value>Restore unsuccessful</value></data>
+  <data name="RestoreFurther" xml:space="preserve"><value>This device is further, so its progress is kept unless you turn this on.</value></data>
+  <data name="RestoreInvalid" xml:space="preserve"><value>The file is damaged or is not a Good Merge backup.</value></data>
+  <data name="RestoreInvalidTitle" xml:space="preserve"><value>Cannot restore this backup</value></data>
+  <data name="RestoreNew" xml:space="preserve"><value>Backup: {0} of {1} projects
+This device: no progress</value></data>
+  <data name="RestoreNotInstalled" xml:space="preserve"><value>Download this zone to play it.</value></data>
+  <data name="RestoreNote" xml:space="preserve"><value>Everything is restored for {0}. Zones that are turned off or not in the backup stay as they are.</value></data>
+  <data name="RestoreQuestion" xml:space="preserve"><value>The current progress of {0} will be replaced in: {1}. This cannot be undone.</value></data>
+  <data name="RestoreSame" xml:space="preserve"><value>Already the same on this device.</value></data>
   <data name="RestoreSelected" xml:space="preserve"><value>Restore selected</value></data>
+  <data name="RestoreSettings" xml:space="preserve"><value>Restore settings</value></data>
+  <data name="RestoreSettingsText" xml:space="preserve"><value>Gameplay, sound, appearance, accessibility and themes</value></data>
   <data name="RestoreText" xml:space="preserve"><value>Your world changes to “{0}”. Save the current layout first if you want to keep it.</value></data>
-  <data name="RestoreTitle" xml:space="preserve"><value>Restore layout?</value></data>
+  <data name="RestoreTitle" xml:space="preserve"><value>Replace progress?</value></data>
+  <data name="RestoreZoneInvalid" xml:space="preserve"><value>This progress does not fit the zone and cannot be restored.</value></data>
   <data name="Resume" xml:space="preserve"><value>Resume</value></data>
   <data name="Retrieve" xml:space="preserve"><value>Retrieve</value></data>
   <data name="RetrieveHint" xml:space="preserve"><value>Goes to a free cell of the board.</value></data>
@@ -390,11 +415,13 @@ Every player has their own progress. Parents manage players in Good Family.</val
   <data name="SaveLayout" xml:space="preserve"><value>Save current layout</value></data>
   <data name="SaveLayoutText" xml:space="preserve"><value>Give this layout a name.</value></data>
   <data name="SaveRecovered" xml:space="preserve"><value>Progress saved</value></data>
+  <data name="SaveToFiles" xml:space="preserve"><value>Save to Files</value></data>
   <data name="Saved" xml:space="preserve"><value>Saved</value></data>
   <data name="SavedLayouts" xml:space="preserve"><value>Saved layouts</value></data>
   <data name="Selected" xml:space="preserve"><value>Selected</value></data>
   <data name="SelectedFile" xml:space="preserve"><value>Selected file</value></data>
   <data name="Settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="Share" xml:space="preserve"><value>Share</value></data>
   <data name="ShowAllZones" xml:space="preserve"><value>Show all zones</value></data>
   <data name="SizeKb" xml:space="preserve"><value>{0:0} KB</value></data>
   <data name="SizeMb" xml:space="preserve"><value>{0:0.0} MB</value></data>

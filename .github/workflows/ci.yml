@@ -35,7 +35,7 @@ jobs:
         with:
           global-json-file: global.json
       # Project by project, because the solution also restores the app, which needs the MAUI workloads.
-      - run: for project in tests/*/; do dotnet test --project "$project"; done
+      - run: for project in tests/*.Tests/; do dotnet test --project "$project"; done
       - run: python eng/strings.py check
 
   android:
